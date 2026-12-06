@@ -4,13 +4,15 @@
 
 仪表盘是登录后的单页应用。扩展只在 `/dashboard` 路径下翻译；从仪表盘切到聊天等其它页面时会把原文恢复成英文，再回到仪表盘时重新翻译。
 
+仓库：https://github.com/GreatSawyer/grok-dashboard-zh
+
 ## 安装（加载未打包的扩展）
 
 1. 安装 [Chrome](https://www.google.com/chrome/) 或 [Edge](https://www.microsoft.com/edge)。
-2. 如果用的是仓库里的压缩包，先把 `release/grok-dashboard-zh.zip` 解压到一个文件夹。压缩包根目录里就是 `manifest.json`。
+2. 下载压缩包。可以从 [Releases](https://github.com/GreatSawyer/grok-dashboard-zh/releases) 页面下载，也可以直接下载仓库里的 [release/grok-dashboard-zh.zip](https://github.com/GreatSawyer/grok-dashboard-zh/raw/main/release/grok-dashboard-zh.zip)。把 zip 解压到一个文件夹。压缩包根目录里就是 `manifest.json`。
 3. 打开 `chrome://extensions`（Edge 为 `edge://extensions`）。
 4. 打开右上角的「开发者模式」。
-5. 点击「加载已解压的扩展程序」，选择解压后的文件夹；如果是从源码安装，选择仓库里的 `extension` 目录。
+5. 点击「加载已解压的扩展程序」，选择解压后的文件夹。如果是克隆源码后安装，选择仓库里的 `extension` 目录。
 6. 打开已登录的 [grok.com/dashboard](https://grok.com/dashboard)。侧栏、账单、成员、用量、API 密钥和设置等界面文本会变成简体中文。
 
 弹出窗口可以随时关闭翻译，页面会恢复英文。
