@@ -374,14 +374,21 @@
   function isNameColumn(textNode) {
     const cell = textNode.parentElement && textNode.parentElement.closest("td");
     if (!cell) return false;
+    const span = Number(cell.colSpan || cell.getAttribute("colspan") || 1);
+    if (span > 1) return false;
     const row = cell.parentElement;
+    if (!row) return false;
+    const cells = [...row.children].filter((child) => child.tagName === "TD" || child.tagName === "TH");
+    if (cells.length < 2) return false;
     const table = cell.closest("table");
-    if (!row || !table) return false;
-    const index = [...row.children].indexOf(cell);
-    const headerRow = table.querySelector("thead tr") || table.querySelector("tr");
-    if (!headerRow || index < 0) return false;
-    const header = headerRow.children[index];
-    if (!header || header === cell) return false;
+    if (!table) return false;
+    const headerRow = table.querySelector("thead tr");
+    if (!headerRow) return false;
+    const headers = [...headerRow.children].filter((child) => child.tagName === "TD" || child.tagName === "TH");
+    if (headers.length < 2) return false;
+    const index = cells.indexOf(cell);
+    const header = headers[index];
+    if (!header || header === cell || index < 0) return false;
     const label = cellOriginalLabel(header);
     return label === "name" || label === "名称";
   }
@@ -412,6 +419,10 @@
   }
 
   function isProtectedName(textNode) {
+    const raw = textNode.__grokOrig != null ? textNode.__grokOrig : textNode.data;
+    const text = GrokZh.normalize(raw);
+    if (text && GrokZh.isBrand(text)) return true;
+    if (text && lookup(text)) return false;
     return isNameColumn(textNode) || isTitleBesideLogo(textNode);
   }
 
@@ -513,6 +524,54 @@
     }
   }
 
+  function isArrowText(value) {
+    return /^[\s↗→]+$/.test(String(value || ""));
+  }
+
+  function translateDecoratedLink(el) {
+    if (!state.enabled || !el || el.tagName !== "A") return false;
+    const labelNodes = [];
+    let sawIcon = false;
+    const visit = (node) => {
+      if (node.nodeType === 3) {
+        const value = node.__grokOrig != null ? node.__grokOrig : node.data;
+        if (!GrokZh.normalize(value) || isArrowText(value)) return;
+        labelNodes.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      if (node.tagName === "SVG") {
+        sawIcon = true;
+        return;
+      }
+      if (node.tagName === "SPAN" || node.tagName === "I") {
+        if (node.querySelector("svg")) sawIcon = true;
+        for (const child of node.childNodes) visit(child);
+      }
+    };
+    for (const child of el.childNodes) visit(child);
+    if (!labelNodes.length || !sawIcon) return false;
+    const source = labelNodes.map((node) => (node.__grokOrig != null ? node.__grokOrig : node.data)).join("");
+    const translated = lookup(source) || lookup(String(source).replace(/[\s↗→]+$/, ""));
+    if (!translated) return false;
+    if (labelNodes[0].__grokOrig == null) labelNodes[0].__grokOrig = labelNodes[0].data;
+    labelNodes[0].__grokApplied = translated;
+    labelNodes[0].__grokMiss = null;
+    labelNodes[0].__grokPendingMt = null;
+    labelNodes[0].__grokGen = generation;
+    steady.add(labelNodes[0]);
+    if (labelNodes[0].data !== translated) labelNodes[0].data = translated;
+    for (let index = 1; index < labelNodes.length; index += 1) {
+      const extra = labelNodes[index];
+      if (extra.__grokOrig == null) extra.__grokOrig = extra.data;
+      extra.__grokApplied = "";
+      extra.__grokGen = generation;
+      steady.add(extra);
+      if (extra.data !== "") extra.data = "";
+    }
+    return true;
+  }
+
   function scan(root) {
     if (!root) return;
     if (root.nodeType === 3) {
@@ -521,6 +580,7 @@
     }
     if (root.nodeType !== 1 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
+      translateDecoratedLink(root);
       translateCodeWrapped(root);
       translateAttrs(root);
       if (root.shadowRoot) scan(root.shadowRoot);
@@ -530,6 +590,7 @@
     while ((current = walker.nextNode())) {
       if (current.nodeType === 3) translateTextNode(current);
       else {
+        translateDecoratedLink(current);
         translateCodeWrapped(current);
         translateAttrs(current);
         if (current.shadowRoot) scan(current.shadowRoot);

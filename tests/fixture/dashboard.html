@@ -274,9 +274,8 @@
           <h1>Plugins</h1>
           <p>Extend the agent with skills, subagents, MCP servers, hooks, rules and commands.</p>
           <p id="find-apps">Find apps like GitHub and Slack in <a href="/dashboard/integrations">Integrations</a>.</p>
-          <p id="marketplace">Looking for more? Browse the full marketplace ↗</p>
-          <p>No plugins or MCPs added yet</p>
-          <p>Plugins and MCPs appear here once they are added.</p>
+          <a id="marketplace" href="#market">Looking for more? Browse the full marketplace<svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><path d="M1 7 L7 1 M3 1 H7 V5"></path></svg></a>
+          <a id="marketplace-span" href="#market-span"><span>Looking for more? Browse the full marketplace</span><span aria-hidden="true">↗</span></a>
           <p>Your marketplaces</p>
           <p>Developer Tools</p>
           <ul>
@@ -302,6 +301,9 @@
               <tr><th>Name</th><th>Type</th></tr>
             </thead>
             <tbody>
+              <tr><td id="empty-plugins" colspan="2">No plugins or MCPs added yet</td></tr>
+              <tr><td id="empty-plugins-follow" colspan="2">Plugins and MCPs appear here once they are added.</td></tr>
+              <tr><td id="custom-name">Zebra Team</td><td>Developer Tools</td></tr>
               <tr><td id="named-key">Share</td><td>API key</td></tr>
             </tbody>
           </table>
