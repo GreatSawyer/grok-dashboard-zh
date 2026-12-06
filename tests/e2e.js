@@ -169,7 +169,8 @@ async function main() {
     assert.equal((await page.locator("#share-button").textContent()).trim(), "分享");
     assert.equal((await page.locator("#find-apps a").textContent()).trim(), "集成");
     assert.match(await page.locator("body").innerText(), /开发者工具/);
-    assert.match((await page.locator("#marketplace").textContent()).replace(/\s+/g, ""), /还想要更多？浏览完整市场/);
+    assert.match((await page.locator("#marketplace-split").textContent()).replace(/\s+/g, ""), /还想要更多？浏览完整市场/);
+    assert.equal((await page.locator("#marketplace-link").innerText()).replace(/[\s↗→]+/g, ""), "浏览完整市场");
     assert.match((await page.locator("#marketplace-span").textContent()).replace(/\s+/g, ""), /还想要更多？浏览完整市场/);
     assert.match((await page.locator("#empty-plugins").textContent()).trim(), /还没有添加插件或 MCP/);
     assert.match((await page.locator("#empty-plugins-follow").textContent()).trim(), /添加之后，插件和 MCP 会显示在这里。/);

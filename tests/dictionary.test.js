@@ -48,6 +48,24 @@ const cases = [
   ["Set monthly limit", "设置每月上限"],
   ["Resets Jan 1 ·", "将于 1月1日 重置"],
   ["Looking for more? Browse the full marketplace ↗", "还想要更多？浏览完整市场"],
+  ["Looking for more?", "还想要更多？"],
+  ["Browse the full marketplace", "浏览完整市场"],
+  ["No lines edited · Apr 1, 2026", "没有编辑过的行 · 2026年4月1日"],
+  ["No tab completions · Dec 6, 2026", "没有 Tab 补全 · 2026年12月6日"],
+  ["Dec 6 at 11:56 AM", "12月6日 上午 11:56"],
+  ["Renews Jan 30, 2027", "将于 2027年1月30日 续订"],
+  ["$30.00 paid", "已支付 $30.00"],
+  ["Voice 1%", "语音 1%"],
+  ["Chat 1%", "聊天 1%"],
+  ["Grok Bot 55%", "Grok Bot 55%"],
+  ["Cursor 30%", "Cursor 30%"],
+  ["Actions for invoice ABCD1234", "发票 ABCD1234 的操作"],
+  ["Actions for Desktop App", "桌面应用 的操作"],
+  ["Pick a sample scenario, currently Greeting", "选择一个示例场景，当前为 Greeting"],
+  ["0 secrets", "0 个机密"],
+  ["Showing 0 personal apps", "显示 0 个个人应用"],
+  ["Billing · Grok Dashboard", "账单 · Grok 控制台"],
+  ["2 success, 0 warning, 0 failure", "2 次成功，0 次警告，0 次失败"],
   ["No plugins or MCPs added yet", "还没有添加插件或 MCP"],
   ["Nov 30 – Dec 6, 2026", "11月30日至2026年12月6日"],
   ["Start a worker from the Grok Build CLI with agent worker start.", "从 Grok Build CLI 启动工作进程，运行 agent worker start。"],
@@ -65,6 +83,12 @@ assert.equal(dict.shouldLeave("Origin"), true);
 assert.equal(dict.shouldLeave("Tab"), true);
 assert.equal(dict.shouldLeave("API"), true);
 assert.equal(dict.isBrand("Resend"), true);
+assert.equal(dict.isBrand("Canvas"), true);
+assert.equal(dict.isLeftAsIs("grok-4-fast-example"), true);
+assert.equal(dict.isLeftAsIs("ABCD1234"), true);
+assert.equal(lookup("grok-4-fast-example"), null);
+assert.equal(lookup("Always create PRs"), "始终创建 PR");
+assert.equal(lookup("Branch prefix"), "分支前缀");
 assert.equal(lookup("Resend"), null);
 assert.equal(lookup("Linear"), null);
 assert.equal(lookup("Box"), null);

@@ -2734,6 +2734,160 @@ Design	设计
 Marketing	营销
 Sales	销售
 Infrastructure	基础设施
+cached	已缓存
+Date	日期
+Date (UTC)	日期（UTC）
+Reference	参考
+Fingerprint	指纹
+Capabilities	能力
+Page	页
+Pricing and rate limit	价格和速率限制
+More plan actions	更多方案操作
+Weekly included usage by product	按产品划分的每周包含用量
+Filter invoices	筛选发票
+Download all	全部下载
+AI line edits	AI 行编辑
+Set password	设置密码
+Chart interval	图表间隔
+Export chart as CSV	将图表导出为 CSV
+Search plugins	搜索插件
+Always create PRs	始终创建 PR
+Automatically fix CI failures	自动修复 CI 失败
+Branch prefix	分支前缀
+Default repository or environment	默认仓库或环境
+Post artifacts to GitHub	将产物发布到 GitHub
+Slack settings	Slack 设置
+Chart controls	图表控件
+Granted on	授予于
+Loading card	正在加载卡片
+Manage Apps	管理应用
+More key types	更多密钥类型
+No canvases	还没有 Canvas
+No pages	还没有页面
+Request type	请求类型
+Search API keys by name, key or ID	按名称、密钥或 ID 搜索 API 密钥
+Search environments	搜索环境
+Search voices	搜索语音
+Activity highlights	活动摘要
+Activity metric	活动指标
+Browse the full marketplace	浏览完整市场
+Current streak	当前连续天数
+Hide Getting started	隐藏入门
+Loading Tokens per day	正在加载每日 Token
+Longest streak	最长连续天数
+Looking for more?	还想要更多？
+Manage Notifications	管理通知
+Most active day	最活跃的一天
+Most active month	最活跃的月份
+Agents follow up on their pull requests when CI fails.	当 CI 失败时，智能体会跟进它们的拉取请求。
+Canvases shared from Cursor appear here.	从 Cursor 分享的 Canvas 会显示在这里。
+Chart series	图表系列
+Conversation ID	对话 ID
+Current: Tier	当前档位
+Cursor Canvases	Cursor Canvas
+Default, cursor/	默认，cursor/
+Featured models	精选模型
+Filter usage	筛选用量
+Grok Bot Pages	Grok Bot 页面
+How agents share screenshots and recordings on pull requests.	智能体如何在拉取请求中分享截图和录屏。
+Linked workspaces and notifications.	已关联的工作区和通知。
+Live canvases and published snapshots from Cursor.	来自 Cursor 的实时 Canvas 和已发布快照。
+Loading your payment methods…	正在加载你的付款方式…
+Open a pull request when a Cloud Agent finishes.	云端代理完成后打开拉取请求。
+Pages shared from Grok Bot appear here.	从 Grok Bot 分享的页面会显示在这里。
+Pages shared from Grok Bot.	从 Grok Bot 分享的页面。
+Pages, apps, and canvases you have shared.	你已分享的页面、应用和 Canvas。
+Prepended to every branch an agent creates.	加在智能体创建的每个分支名称前面。
+Repository default	仓库默认值
+Request increase	申请提高限额
+Sell, Share, or Use Your Data for Targeted Advertising	出售、分享或将你的数据用于定向广告
+The branch agents start from.	智能体开始工作的分支。
+The model your Cloud Agents start with.	云端代理启动时使用的模型。
+The repository or environment agents open when a prompt names none.	当提示没有指定仓库或环境时，智能体所打开的仓库或环境。
+xAI Chat Playground	xAI 聊天实验场
+You have no saved payment methods.	你还没有保存的付款方式。
+Browse built-in voices or clone your own: use them in	浏览内置语音，或克隆你自己的声音，用于
+Change Photo	更换照片
+Checking export availability.	正在检查是否可以导出。
+Connect Apple account	连接 Apple 账户
+Connect Google account	连接 Google 账户
+Connect source control, chat and issue trackers.	连接源代码管理、聊天和议题跟踪工具。
+Edit Name	编辑名称
+Edit Share Data	编辑共享数据
+Filter API keys	筛选 API 密钥
+Filter by conversation ID	按对话 ID 筛选
+Filter connected plugins	筛选已连接的插件
+Filter voices	筛选语音
+Find MCP servers in	查找 MCP 服务器：
+Find apps like GitHub and Slack in	查找 GitHub 和 Slack 这类应用：
+Manage Chimes	管理提示音
+Manage Two-step verification	管理两步验证
+No chat logs yet.	还没有聊天日志。
+Not available yet	暂不可用
+Search by name or ID	按名称或 ID 搜索
+Search by name, key or ID	按名称、密钥或 ID 搜索
+Security check	安全检查
+Set up your team	设置你的团队
+Starting a team isn't available here yet.	这里暂时还不能创建团队。
+Task Sent, Result Arrives, Needs Decision, Error	任务已发送、结果已返回、需要你决定、错误
+Unlink X account	取消关联 X 账户
+You can clone voices via the Grok API with an Enterprise plan. Contact our team to learn more.	企业版可以通过 Grok API 克隆语音。联系我们的团队了解更多。
+Your plan can take teammates. Each one adds a seat, billed to you.	你的方案可以添加队友。每增加一位都会增加一个席位，并向你收费。
+Agent lines of code	智能体代码行数
+Lines edited	已编辑的行
+Back Button	返回
+CLI with	CLI，使用
+Cursor (legacy)	Cursor（旧版）
+Edit Base branch	编辑基础分支
+Edit Branch prefix	编辑分支前缀
+Filter files	筛选文件
+Filter Icon	筛选
+Loading Grok sessions.	正在加载 Grok 会话。
+Loading personal machine settings	正在加载个人机器设置
+Loading self-hosted machine settings	正在加载自托管机器设置
+Manage Cookie settings	管理 Cookie 设置
+No default	无默认值
+Runs by outcome	按结果查看运行
+Search apps	搜索应用
+Search apps...	搜索应用…
+Search Icon	搜索
+Select all files	全选文件
+Sign-in methods	登录方式
+Start a worker from the	从以下位置启动工作进程
+Tab completions	Tab 补全
+Usage is loading.	正在加载用量。
+API keys that open your apps.	用于打开你的应用的 API 密钥。
+App API keys	应用 API 密钥
+App secrets	应用机密
+Change Default model	更改默认模型
+Change Default repository or environment	更改默认仓库或环境
+Filter apps	筛选应用
+Filter voice conversations	筛选语音对话
+From your plugins	来自你的插件
+Loading getting started	正在加载入门内容
+Manage sign-in methods on accounts.x.ai	在 accounts.x.ai 上管理登录方式
+New app	新建应用
+No image logs yet.	还没有图像日志。
+No recent conversations	最近没有对话
+No video logs yet.	还没有视频日志。
+Secrets the apps you publish can read at runtime.	你发布的应用在运行时可以读取的机密。
+Select all conversations	全选对话
+Sign in with Google, Apple or X.	使用 Google、Apple 或 X 登录。
+Voice conversations	语音对话
+Voice conversations will appear here once calls have been made.	进行过通话后，语音对话会显示在这里。
+You haven't published an app yet.	你还没有发布应用。
+Your apps	你的应用
+Caller	调用方
+Canvases	Canvas
+Destination	目标
+Contact	联系
+Unlink	取消关联
+Consent	同意
+Leg.Interest	合法权益
+Latest	最新
+Pagination	分页
+App	应用
+Updated	已更新
 `;
 
   function parsePairs(raw) {
@@ -2843,6 +2997,7 @@ Infrastructure	基础设施
       "clerk",
       "auth0",
       "okta",
+      "canvas",
     ].map((item) => item.toLowerCase())
   );
 
@@ -3063,6 +3218,185 @@ Infrastructure	基础设施
       re: /^Looking for more\?\s*Browse the full marketplace[\s↗→]*$/i,
       fn() {
         return "还想要更多？浏览完整市场";
+      },
+    },
+    {
+      re: /^Browse the full marketplace[\s↗→]*$/i,
+      fn() {
+        return "浏览完整市场";
+      },
+    },
+    {
+      re: /^No lines edited · ([A-Za-z]+ \d{1,2}, \d{4})$/,
+      fn(match) {
+        return `没有编辑过的行 · ${zhMonthDay(match[1])}`;
+      },
+    },
+    {
+      re: /^No tab completions · ([A-Za-z]+ \d{1,2}, \d{4})$/,
+      fn(match) {
+        return `没有 Tab 补全 · ${zhMonthDay(match[1])}`;
+      },
+    },
+    {
+      re: /^([A-Za-z]+ \d{1,2}) at (\d{1,2}:\d{2}) (AM|PM)$/i,
+      fn(match) {
+        const half = match[3].toUpperCase() === "PM" ? "下午" : "上午";
+        return `${zhMonthDay(match[1])} ${half} ${match[2]}`;
+      },
+    },
+    {
+      re: /^([A-Za-z]+ \d{1,2}, \d{4}), (\d{1,2}:\d{2}) (AM|PM)$/i,
+      fn(match) {
+        const half = match[3].toUpperCase() === "PM" ? "下午" : "上午";
+        return `${zhMonthDay(match[1])} ${half} ${match[2]}`;
+      },
+    },
+    {
+      re: /^([A-Za-z]+) (\d{1,2})$/,
+      fn(match) {
+        const rendered = zhMonthDay(`${match[1]} ${match[2]}`);
+        return rendered.includes("月") ? rendered : null;
+      },
+    },
+    {
+      re: /^Renews ([A-Za-z]+ \d{1,2}, \d{4})$/i,
+      fn(match) {
+        return `将于 ${zhMonthDay(match[1])} 续订`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?) paid$/i,
+      fn(match) {
+        return `已支付 $${match[1]}`;
+      },
+    },
+    {
+      re: /^of \$(\d[\d,]*(?:\.\d+)?)$/i,
+      fn(match) {
+        return `共 $${match[1]}`;
+      },
+    },
+    {
+      re: /^(Grok Bot|Grok|Cursor|Origin|Canvas) (\d+(?:\.\d+)?)%$/i,
+      fn(match) {
+        return `${match[1]} ${match[2]}%`;
+      },
+    },
+    {
+      re: /^(Voice|Chat) (\d+(?:\.\d+)?)%$/i,
+      fn(match, token) {
+        return `${token(match[1]) || match[1]} ${match[2]}%`;
+      },
+    },
+    {
+      re: /^Actions for invoice ([A-Za-z0-9-]+)$/i,
+      fn(match) {
+        return `发票 ${match[1]} 的操作`;
+      },
+    },
+    {
+      re: /^Actions for (.+)$/,
+      fn(match, token) {
+        return `${token(match[1]) || match[1]} 的操作`;
+      },
+    },
+    {
+      re: /^Pick a sample scenario, currently (.+)$/i,
+      fn(match) {
+        return `选择一个示例场景，当前为 ${match[1]}`;
+      },
+    },
+    {
+      re: /^([\d,]+(?:\.\d+)?)([KMB])?\s+tokens?$/i,
+      fn(match) {
+        const amount = match[2] ? `${match[1]}${match[2]}` : match[1];
+        return `${amount} Token`;
+      },
+    },
+    {
+      re: /^(\d+)\s+succeeded$/i,
+      fn(match) {
+        return `${match[1]} 次成功`;
+      },
+    },
+    {
+      re: /^(\d+)\s+success,\s+(\d+)\s+warning,\s+(\d+)\s+failure$/i,
+      fn(match) {
+        return `${match[1]} 次成功，${match[2]} 次警告，${match[3]} 次失败`;
+      },
+    },
+    {
+      re: /^(\d+)\s+sessions?$/i,
+      fn(match) {
+        return `${match[1]} 个会话`;
+      },
+    },
+    {
+      re: /^(\d+)\s+secrets?$/i,
+      fn(match) {
+        return `${match[1]} 个机密`;
+      },
+    },
+    {
+      re: /^(\d+)\s+permissions?$/i,
+      fn(match) {
+        return `${match[1]} 项权限`;
+      },
+    },
+    {
+      re: /^Used (\d+)([mhd]) ago$/i,
+      fn(match) {
+        const unit = { m: "分钟", h: "小时", d: "天" }[match[2].toLowerCase()];
+        return `${match[1]} ${unit}前使用`;
+      },
+    },
+    {
+      re: /^Showing (\d+) personal apps$/i,
+      fn(match) {
+        return `显示 ${match[1]} 个个人应用`;
+      },
+    },
+    {
+      re: /^Page (\d+)$/i,
+      fn(match) {
+        return `第 ${match[1]} 页`;
+      },
+    },
+    {
+      re: /^Play a sample of (.+)$/,
+      fn(match) {
+        return `播放 ${match[1]} 的示例`;
+      },
+    },
+    {
+      re: /^Remove (.+)$/,
+      fn(match) {
+        return `移除 ${match[1]}`;
+      },
+    },
+    {
+      re: /^Connected as (.+) · (\d+) organizations?$/i,
+      fn(match) {
+        return `已连接为 ${match[1]} · ${match[2]} 个组织`;
+      },
+    },
+    {
+      re: /^(.+) · Grok Dashboard$/,
+      fn(match, token) {
+        const section = token(match[1]) || match[1];
+        return `${section} · Grok 控制台`;
+      },
+    },
+    {
+      re: /^([A-Za-z]+ \d{1,2}) ((?:(?:Grok Bot|Chat|Voice|Cursor|Total): [\d,.]+(?:\.\d+)?[KMB]? tokens)(?: (?:Grok Bot|Chat|Voice|Cursor|Total): [\d,.]+(?:\.\d+)?[KMB]? tokens)*)$/,
+      fn(match) {
+        const rest = match[2]
+          .replace(/\bChat:/g, "聊天：")
+          .replace(/\bVoice:/g, "语音：")
+          .replace(/\bTotal:/g, "合计：")
+          .replace(/\btokens\b/g, "Token");
+        return `${zhMonthDay(match[1])} ${rest}`;
       },
     },
     {
@@ -3637,7 +3971,7 @@ Infrastructure	基础设施
 
     function lookup(raw) {
       const key = normalize(raw);
-      if (!key || BRANDS.has(key.toLowerCase())) return null;
+      if (!key || isLeftAsIs(key)) return null;
       const direct = translateToken(key);
       if (direct) return direct;
       if (PRESERVE.has(key.toLowerCase())) return null;
@@ -3658,10 +3992,24 @@ Infrastructure	基础设施
     return !!key && BRANDS.has(key);
   }
 
-  function shouldLeave(raw) {
-    const key = normalize(raw).toLowerCase();
+  function isLeftAsIs(raw) {
+    const key = normalize(raw);
     if (!key) return true;
-    return PRESERVE.has(key) || BRANDS.has(key);
+    const lower = key.toLowerCase();
+    if (PRESERVE.has(lower) || BRANDS.has(lower)) return true;
+    if (/^grok(?:-[a-z0-9][a-z0-9.-]*)+$/i.test(key)) return true;
+    if (/^grok(?: voice(?: transcribe)?)? \d+(?:\.\d+)?$/i.test(key)) return true;
+    if (/^[A-F0-9]{8,}$/.test(key)) return true;
+    if (/^@[A-Za-z0-9_]+$/.test(key)) return true;
+    if (/^[A-Za-z][A-Za-z0-9_-]*\d[A-Za-z0-9_-]*$/.test(key)) return true;
+    if (/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(key)) return true;
+    if (/^https?:\/\//i.test(key) || /^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(key)) return true;
+    if (/\.(?:png|jpe?g|gif|svg|zip|json|md|tsx?|jsx?|py)$/i.test(key)) return true;
+    return false;
+  }
+
+  function shouldLeave(raw) {
+    return isLeftAsIs(raw);
   }
 
   function isDashboardUrl(href) {
@@ -3694,7 +4042,7 @@ Infrastructure	基础设施
     if (text.length < 2 || text.length > 180) return false;
     if (!/[A-Za-z]/.test(text)) return false;
     if (/[\u3400-\u9fff]/.test(text)) return false;
-    if (PRESERVE.has(text.toLowerCase()) || BRANDS.has(text.toLowerCase())) return false;
+    if (isLeftAsIs(text)) return false;
     if (isSensitive(text)) return false;
     if (/^https?:\/\//i.test(text) || /^www\./i.test(text)) return false;
     if (/^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(text)) return false;
@@ -3710,6 +4058,7 @@ Infrastructure	基础设施
     isSensitive,
     isCandidate,
     isBrand,
+    isLeftAsIs,
     isDashboardUrl,
     entryCount: builtin.exact.size,
     patternCount: PATTERNS.length,
