@@ -85,6 +85,14 @@ npm run zip
 
 产物是 `release/grok-dashboard-zh.zip`。Chrome 和 Edge 都不能直接安装 zip，需要先解压，再用「加载已解压的扩展程序」。
 
+## Chrome 网上应用店
+
+开发者后台要粘贴的名称、介绍、权限说明和审核说明在 [store/listing.md](store/listing.md)。五张 1280×800 截图在 [store/screenshots/](store/screenshots/)。
+
+隐私政策正文是 [docs/privacy.html](docs/privacy.html)。GitHub Pages 从 `main` 分支的 `/docs` 目录发布后，商店里填写的地址是：
+
+https://greatsawyer.github.io/grok-dashboard-zh/privacy.html
+
 ## 词典规模
 
 当前内置整句词条 **2826** 条，另有 **110** 条带数字、日期、价格或速率的正则句式。修改词典后可用 `npm run count` 复核。真实界面字符串见 `tests/dashboard-strings-pass1.md` 和 `tests/dashboard-strings-pass2.md`，`npm test` 会检查这两份清单都已覆盖。
