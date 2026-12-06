@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grok 仪表盘中文</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="../icons/icon48.png" width="32" height="32" alt="" />
+      <div>
+        <h1>Grok 仪表盘中文</h1>
+        <p>把 grok.com/dashboard 显示为简体中文</p>
+      </div>
+    </header>
+
+    <p id="status" class="status">正在读取状态…</p>
+
+    <label class="row">
+      <span>
+        <strong>启用翻译</strong>
+        <small>关闭后恢复页面上的英文</small>
+      </span>
+      <input id="enabled" type="checkbox" />
+    </label>
+
+    <label class="row">
+      <span>
+        <strong>收集未翻译文本</strong>
+        <small>记录没有对应译文的英文，便于补充词典。不记录输入内容、代码和密钥。</small>
+      </span>
+      <input id="collect" type="checkbox" />
+    </label>
+
+    <section class="collect">
+      <div class="collect-head">
+        <span id="count">已收集 0 条</span>
+        <span id="dict" class="muted"></span>
+      </div>
+      <ul id="samples"></ul>
+      <div class="buttons">
+        <button id="export" type="button">导出 JSON</button>
+        <button id="clear" type="button" class="ghost">清空记录</button>
+      </div>
+    </section>
+
+    <button id="options" type="button" class="full">自定义翻译</button>
+    <script src="../src/dictionary.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

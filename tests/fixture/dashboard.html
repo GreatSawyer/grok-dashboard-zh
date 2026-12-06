@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", "WenQuanYi Micro Hei", "Noto Sans SC", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #efeae2; color: #1c1915; }
+      .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+      aside {
+        background: #1c1915;
+        color: #f6f1e8;
+        padding: 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .brand { font-weight: 700; letter-spacing: 0.04em; margin-bottom: 10px; }
+      nav { display: flex; flex-direction: column; gap: 4px; }
+      nav a, aside button {
+        color: inherit;
+        text-decoration: none;
+        background: transparent;
+        border: 0;
+        text-align: left;
+        font: inherit;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.1); }
+      aside button { margin-top: auto; }
+      main { padding: 22px 28px 32px; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+      h1 { margin: 0; font-size: 28px; }
+      .search {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type="search"] {
+        border: 1px solid #ddd4c8;
+        background: #fff;
+        border-radius: 9px;
+        padding: 8px 10px;
+        min-width: 220px;
+        font: inherit;
+      }
+      .icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid #ddd4c8;
+        background: #fff;
+        cursor: pointer;
+      }
+      .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; margin-top: 18px; }
+      .card {
+        background: #fffdf9;
+        border: 1px solid #e5dcd0;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .card h2 { margin: 0 0 8px; font-size: 14px; color: #6d645b; font-weight: 600; }
+      .plan { font-size: 22px; margin: 0 0 6px; }
+      .meta { color: #6d645b; margin: 0; }
+      .actions { display: flex; gap: 8px; margin-top: 14px; }
+      button.primary, button.ghost, button.linkish {
+        border-radius: 9px;
+        padding: 8px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+      button.primary { background: #b94a24; color: white; border: 0; }
+      button.ghost, button.linkish { background: #fff; border: 1px solid #e5dcd0; }
+      .bar { height: 8px; background: #efe6da; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+      .bar span { display: block; width: 80%; height: 100%; background: #b94a24; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #efe6da; }
+      th { color: #6d645b; font-weight: 600; }
+      .pill { background: #e7f5ee; color: #17663e; border-radius: 99px; padding: 2px 8px; font-size: 12px; }
+      #chat-shell { padding: 48px; }
+      #chat-shell h1 { margin-bottom: 8px; }
+      [hidden] { display: none !important; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .secret { font-family: ui-monospace, monospace; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="dash-shell" class="shell">
+      <aside>
+        <div class="brand">Grok</div>
+        <nav id="nav">
+          <a href="/dashboard" data-path="/dashboard">Overview</a>
+          <a href="/dashboard/settings" data-path="/dashboard/settings">Settings</a>
+          <a href="/dashboard/members" data-path="/dashboard/members">Members</a>
+          <a href="/dashboard/usage" data-path="/dashboard/usage">Usage</a>
+          <a href="/dashboard/billing" data-path="/dashboard/billing">Billing & invoices</a>
+          <a href="/dashboard/api-keys" data-path="/dashboard/api-keys">API Keys</a>
+          <a href="/dashboard/integrations" data-path="/dashboard/integrations">Integrations</a>
+          <a href="/dashboard/cloud-agents" data-path="/dashboard/cloud-agents">Cloud Agents</a>
+          <a href="/chat" data-path="/chat">Chat</a>
+        </nav>
+        <button id="signout" type="button">Sign out</button>
+      </aside>
+      <main>
+        <header>
+          <h1 id="page-title">Overview</h1>
+          <div class="search">
+            <input id="search" type="search" placeholder="Search members" value="" />
+            <button id="closer" class="icon" type="button" aria-label="Close" title="Close">×</button>
+          </div>
+        </header>
+
+        <section data-route="/dashboard">
+          <div class="grid">
+            <article class="card">
+              <h2>Current plan</h2>
+              <p class="plan">Premium</p>
+              <p class="meta">$30 / month</p>
+              <p class="meta">Renews on March 12, 2026</p>
+              <p class="meta">3 days ago</p>
+              <p class="meta">12 members</p>
+              <div class="actions">
+                <button class="primary" type="button">Upgrade</button>
+                <button class="ghost" type="button">Manage subscription</button>
+              </div>
+            </article>
+            <article class="card">
+              <h2>Included usage</h2>
+              <div class="bar"><span></span></div>
+              <p class="meta">80% used</p>
+              <p class="meta">Last 7 days</p>
+              <button id="load-activity" class="ghost" type="button">Load activity</button>
+              <div id="activity"></div>
+            </article>
+          </div>
+          <article class="card" style="margin-top: 14px">
+            <h2>Members</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ada Lovelace</td>
+                  <td>ada@example.com</td>
+                  <td>Admin</td>
+                  <td><span class="pill">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="actions">
+              <button class="primary" type="button">Invite Members</button>
+            </div>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/billing" hidden>
+          <article class="card">
+            <h2>Payment details</h2>
+            <p>Additional usage credits</p>
+            <div class="actions">
+              <button class="primary" type="button">Buy credits</button>
+              <button class="ghost" type="button">Add payment method</button>
+              <button id="reveal-note" class="linkish" type="button">Reveal note</button>
+            </div>
+            <div id="billing-extra"></div>
+            <h2>Invoices</h2>
+            <p>Credit grants</p>
+            <p>Monthly additional usage limit</p>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/members" hidden>
+          <article class="card">
+            <h2>Invite members</h2>
+            <p>4 seats</p>
+            <button class="primary" type="button">Send invite</button>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/usage" hidden>
+          <article class="card">
+            <h2>Usage</h2>
+            <p>Export CSV</p>
+            <p>Input tokens</p>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/api-keys" hidden>
+          <article class="card">
+            <h2>API Keys</h2>
+            <p>You won't see this key again</p>
+            <button class="primary" type="button">New API Key</button>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/settings" hidden>
+          <article class="card">
+            <h2>Privacy Mode</h2>
+            <p>Active Sessions</p>
+            <div class="actions">
+              <button class="primary" type="button">Save</button>
+              <button class="ghost" type="button">Cancel</button>
+              <button class="linkish" type="button">Sign out everywhere</button>
+            </div>
+            <p id="unknown">Zebrafish quota widget</p>
+            <label>
+              Delete
+              <input id="secret" type="text" value="crsr_abcdefghijklmnopqrstuvwxyz012345" />
+            </label>
+            <p class="secret" id="key-value">crsr_abcdefghijklmnopqrstuvwxyz012345</p>
+            <pre><code>const label = "Save";</code></pre>
+            <div id="editable" contenteditable="true">Delete</div>
+            <p class="meta">Danger zone</p>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/integrations" hidden>
+          <article class="card"><h2>Connect GitHub</h2><p>Request access</p></article>
+        </section>
+        <section data-route="/dashboard/cloud-agents" hidden>
+          <article class="card"><h2>Cloud Agents</h2><p>Running</p></article>
+        </section>
+      </main>
+    </div>
+    <div id="chat-shell" hidden>
+      <h1>Chat</h1>
+      <p>Good morning</p>
+      <button type="button">Send a message</button>
+      <p><a id="back-to-dashboard" href="/dashboard" data-path="/dashboard">Back to dashboard</a></p>
+    </div>
+    <script>
+      const titles = {
+        "/dashboard": "Overview",
+        "/dashboard/billing": "Billing & invoices",
+        "/dashboard/members": "Members",
+        "/dashboard/usage": "Usage",
+        "/dashboard/settings": "Settings",
+        "/dashboard/api-keys": "API Keys",
+        "/dashboard/integrations": "Integrations",
+        "/dashboard/cloud-agents": "Cloud Agents",
+        "/chat": "Chat",
+      };
+
+      function render() {
+        const path = location.pathname;
+        const onChat = path === "/chat";
+        document.getElementById("dash-shell").hidden = onChat;
+        document.getElementById("chat-shell").hidden = !onChat;
+        document.querySelectorAll("[data-route]").forEach((section) => {
+          section.hidden = section.getAttribute("data-route") !== path;
+        });
+        document.querySelectorAll("[data-path]").forEach((link) => {
+          if (link.getAttribute("data-path") === path) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        const title = document.getElementById("page-title");
+        if (!onChat && titles[path]) title.textContent = titles[path];
+      }
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("[data-path]");
+        if (!link) return;
+        event.preventDefault();
+        history.pushState({}, "", link.getAttribute("data-path"));
+        render();
+      });
+
+      document.getElementById("load-activity").addEventListener("click", () => {
+        const row = document.createElement("p");
+        row.id = "pending-invite";
+        row.textContent = "Pending invite";
+        document.getElementById("activity").appendChild(row);
+      });
+
+      document.getElementById("reveal-note").addEventListener("click", () => {
+        const note = document.createElement("p");
+        note.id = "dynamic-note";
+        note.textContent = "Set auto top-up";
+        document.getElementById("billing-extra").appendChild(note);
+      });
+
+      window.addEventListener("popstate", render);
+      render();
+    </script>
+  </body>
+</html>

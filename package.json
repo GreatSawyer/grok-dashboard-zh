@@ -1,0 +1,18 @@
+{
+  "name": "grok-dashboard-zh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把 grok.com/dashboard 本地化为简体中文的 Manifest V3 扩展。",
+  "scripts": {
+    "test": "node --check extension/src/dictionary.js && node --check extension/src/content.js && node --check extension/src/background.js && node --check extension/src/page-hook.js && node --check extension/popup/popup.js && node --check extension/options/options.js && node tests/dictionary.test.js && node tests/e2e.js",
+    "zip": "node scripts/build-zip.js",
+    "count": "node scripts/count-dict.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

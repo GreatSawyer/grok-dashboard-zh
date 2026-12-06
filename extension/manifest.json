@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Grok 仪表盘中文",
+  "version": "1.0.0",
+  "description": "将 grok.com/dashboard 及其所有子页面本地化为简体中文。",
+  "action": {
+    "default_title": "Grok 仪表盘中文",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://grok.com/*", "https://www.grok.com/*"],
+  "optional_host_permissions": ["https://translate.googleapis.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://grok.com/*", "https://www.grok.com/*"],
+      "js": ["src/page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://grok.com/*", "https://www.grok.com/*"],
+      "js": ["src/dictionary.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

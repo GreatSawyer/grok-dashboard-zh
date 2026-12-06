@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>自定义翻译 · Grok 仪表盘中文</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../icons/icon48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>自定义翻译</h1>
+          <p id="dict-count">这里的译文会覆盖内置词典。原文按去掉首尾空格后的完整文本匹配，大小写不同也能对上。</p>
+        </div>
+      </header>
+
+      <form id="add-form" class="card">
+        <label>
+          英文原文
+          <input id="source" type="text" name="source" placeholder="例如 Billing & invoices" required />
+        </label>
+        <label>
+          简体中文
+          <input id="target" type="text" name="target" placeholder="例如 账单与发票" required />
+        </label>
+        <button type="submit">添加</button>
+      </form>
+
+      <section class="card">
+        <div class="toolbar">
+          <input id="filter" type="search" placeholder="搜索自定义译文" />
+          <div class="toolbar-actions">
+            <button id="export" type="button">导出</button>
+            <label class="file">
+              导入
+              <input id="import" type="file" accept="application/json,.json" />
+            </label>
+            <button id="clear" type="button" class="danger">清空自定义</button>
+          </div>
+        </div>
+        <p id="message" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>原文</th>
+                <th>译文</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="empty">还没有自定义译文。添加后会立即作用于已打开的仪表盘。</p>
+      </section>
+
+      <section class="card warning">
+        <h2>机器翻译后备</h2>
+        <p>
+          默认关闭。打开后，词典和自定义译文都对不上的短文本，会发送到免费的 Google 翻译接口
+          <span class="mono">translate.googleapis.com</span>。
+          这会把未匹配的界面片段交给第三方，请只在你接受这一点时开启。
+          输入框里的内容、代码块和看起来像密钥的字符串不会发送。
+        </p>
+        <label class="check">
+          <input id="mt" type="checkbox" />
+          <span>对未收录的短文本使用免费机器翻译</span>
+        </label>
+        <p id="mt-note" class="note"></p>
+      </section>
+    </main>
+    <script src="../src/dictionary.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

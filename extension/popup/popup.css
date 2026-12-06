@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --card: #fffdf8;
+  --ink: #1c1915;
+  --muted: #6f675e;
+  --line: #e6dfd4;
+  --accent: #b94a24;
+  --accent-ink: #fffaf6;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 360px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 14px;
+}
+
+.top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.top img {
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.top p,
+small,
+.muted {
+  color: var(--muted);
+}
+
+.top p {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.status {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #efe7da;
+  font-size: 13px;
+}
+
+.row,
+.collect,
+.full {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.row strong,
+.collect-head {
+  display: block;
+  font-size: 14px;
+}
+
+.row small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.row input,
+.buttons button,
+.full {
+  cursor: pointer;
+}
+
+.row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.collect {
+  padding: 10px 12px 12px;
+  margin-bottom: 8px;
+}
+
+.collect-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+#samples {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  max-height: 120px;
+  overflow: auto;
+}
+
+#samples li {
+  font-size: 12px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+
+#export,
+.full {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.full {
+  width: 100%;
+  padding: 10px 12px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
