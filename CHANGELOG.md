@@ -1,0 +1,17 @@
+# 更新记录
+
+## 1.2.0
+
+- 补上高级账户概览、云端代理（`/dashboard/cloud-agents` 与运行记录）、Origin（`/dashboard/origin`）和未找到页面上的英文。
+- 热力图月份缩写 `Jan`–`Dec` 在单独出现时译为 `1月`–`12月`。`Tab`、`Origin`、`API`、`2/4` 保持原文。
+- 句子里如果只夹着 `code` 或 `kbd`，按整句翻译，命令文字保持不动。例如 Grok Build CLI 的 `agent worker start`。
+- Cloud Agents 仍统一译为「云端代理」。GitHub、GitLab、Slack、SSH、CLI 保持原文。
+- 产品名不再被当成普通单词翻译。单独出现的 Resend、Linear、Notion、Box 等保持原文；插件、集成、技能卡片里紧挨图标的名称，以及表头为 Name 的那一列，也不翻译。说明文字仍会翻译。
+
+## 1.1.0
+
+- 按真实登录后的仪表盘词表扩充词典，并覆盖带链接拆开的句子。
+
+## 1.0.0
+
+- 首个版本：把 `grok.com/dashboard` 及其子页面显示为简体中文。

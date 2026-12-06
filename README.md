@@ -75,7 +75,7 @@ npm test
 - 选项页自定义译文会覆盖内置词条
 - 未翻译文本可以导出为 JSON
 
-测试截图写在 `tests/output/`，通过后也会放到 `artifacts/`。
+`artifacts/screenshot_*.png` 和 `tests/output/` 里的图片都是测试页面截图，不是登录后的真实 grok.com 画面。
 
 ## 打包
 
@@ -87,4 +87,4 @@ npm run zip
 
 ## 词典规模
 
-当前内置整句词条 **2580** 条，另有 **76** 条带数字、日期、价格或速率的正则句式。修改词典后可用 `npm run count` 复核。真实界面字符串见 `tests/dashboard-strings-pass1.md` 和 `tests/dashboard-strings-pass2.md`，`npm test` 会检查这两份清单都已覆盖。
+当前内置整句词条 **2670** 条，另有 **81** 条带数字、日期、价格或速率的正则句式。修改词典后可用 `npm run count` 复核。真实界面字符串见 `tests/dashboard-strings-pass1.md` 和 `tests/dashboard-strings-pass2.md`，`npm test` 会检查这两份清单都已覆盖。

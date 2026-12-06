@@ -55,8 +55,10 @@
           <a href="/dashboard/billing/invoices" data-path="/dashboard/billing/invoices">Invoices</a>
           <a href="/dashboard/usage" data-path="/dashboard/usage">Usage</a>
           <a href="/dashboard/members" data-path="/dashboard/members">Members</a>
-          <a href="/dashboard/plugins/skills" data-path="/dashboard/plugins/skills">Plugins</a>
+          <a href="/dashboard/plugins" data-path="/dashboard/plugins">Plugins</a>
           <a href="/dashboard/shared-resources/apps" data-path="/dashboard/shared-resources/apps">Shared resources</a>
+          <a href="/dashboard/cloud-agents" data-path="/dashboard/cloud-agents">Cloud Agents</a>
+          <a href="/dashboard/origin" data-path="/dashboard/origin">Origin</a>
           <a href="/chat" data-path="/chat">Chat</a>
         </nav>
         <button class="upgrade primary" id="open-upgrade" type="button" title="Upgrade to Premium">Upgrade to Premium</button>
@@ -69,6 +71,21 @@
             <button class="ghost" type="button" id="upgrade-inline">Upgrade</button>
           </header>
           <p class="meta" id="welcome">Welcome, Grok.</p>
+          <article class="card" id="getting-started">
+            <h2>Getting started</h2>
+            <p id="progress">2/4</p>
+            <p>Set up cloud agents</p>
+            <p>Faster, parallelized agents that test and send demos of their code and let you ship from your phone, Slack, GitHub, and more.</p>
+            <div class="actions">
+              <button class="primary" type="button">Set up</button>
+              <button class="ghost" type="button">Connect GitHub or GitLab</button>
+              <button class="ghost" type="button">Connect Slack</button>
+              <button class="ghost" type="button">Invite teammates</button>
+            </div>
+            <p id="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></p>
+            <p><span id="tab-label">Tab</span> <span>Agent</span></p>
+            <button type="button" aria-label="Open menu" title="Collapse sidebar">Open menu</button>
+          </article>
           <div class="grid">
             <article class="card">
               <h2>Weekly included usage</h2>
@@ -225,6 +242,79 @@
 
         <section data-route="/dashboard/overview" hidden>
           <h1>This page isn't available</h1>
+          <p>The address may be mistyped, or it is an organization page and the selected organization can't be opened.</p>
+          <a href="/dashboard/" data-path="/dashboard/">Go to dashboard</a>
+        </section>
+
+        <section data-route="/dashboard/cloud-agents" hidden>
+          <h1>Cloud Agents</h1>
+          <p>Create agents to edit and run code, asynchronously.</p>
+          <p>No runs</p>
+          <p>No source control connected</p>
+          <p>Cloud Agents push code to your remote so you can review and merge their changes.</p>
+          <p>Upgrade to configure Cloud Agents</p>
+          <p>Which hosts your Cloud Agents may reach.</p>
+          <p>Allow all sites</p>
+          <p id="worker-hint">Start a worker from the Grok Build CLI with <code>agent worker start</code>.</p>
+          <p>No machines connected</p>
+          <a href="/dashboard/cloud-agents/runs" data-path="/dashboard/cloud-agents/runs">View runs</a>
+        </section>
+
+        <section data-route="/dashboard/cloud-agents/runs" hidden>
+          <h1>Runs history</h1>
+          <p>Nov 30 – Dec 6, 2026</p>
+          <p id="run-stats">1,284 runs · 96.5% success</p>
+          <p>All 1 run succeeded</p>
+          <p>3 of 4 runs succeeded</p>
+          <p>Loading run activity</p>
+          <p>No runs yet</p>
+        </section>
+
+        <section data-route="/dashboard/plugins" hidden>
+          <h1>Plugins</h1>
+          <p>Extend the agent with skills, subagents, MCP servers, hooks, rules and commands.</p>
+          <p id="find-apps">Find apps like GitHub and Slack in <a href="/dashboard/integrations">Integrations</a>.</p>
+          <p>Looking for more? Browse the full marketplace</p>
+          <p>Your marketplaces</p>
+          <p>Developer Tools</p>
+          <ul>
+            <li>
+              <img alt="" width="16" height="16" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+              <div>
+                <div id="plugin-resend">Resend</div>
+                <p>Search, read, create, and share files.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 8 8" width="16" height="16" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>
+              <span id="plugin-linear">Linear</span>
+            </li>
+            <li>
+              <img alt="" width="16" height="16" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+              <span id="plugin-share">Share</span>
+            </li>
+          </ul>
+          <button id="share-button" class="ghost" type="button">Share</button>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Type</th></tr>
+            </thead>
+            <tbody>
+              <tr><td id="named-key">Share</td><td>API key</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section data-route="/dashboard/origin" hidden>
+          <h1 id="origin-title">Origin</h1>
+          <p>How you reach Origin repositories.</p>
+          <p>Origin isn't available for you yet</p>
+          <h2>Namespace</h2>
+          <p>The owner segment of every repository URL under /codebase.</p>
+          <p id="installed">4 installed</p>
+          <h2>SSH keys</h2>
+          <p>No SSH keys</p>
+          <p>Your SSH and signing keys</p>
         </section>
       </main>
     </div>

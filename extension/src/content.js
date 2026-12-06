@@ -233,9 +233,196 @@
     return false;
   }
 
+  function isInlinePart(node) {
+    return node.tagName === "CODE" || node.tagName === "KBD" || node.tagName === "A";
+  }
+
+  function inlineOriginalText(el) {
+    const parts = [];
+    for (const node of el.childNodes) {
+      if (node.nodeType === 3) parts.push(node.__grokOrig != null ? node.__grokOrig : node.data);
+    }
+    return parts.join("") || el.textContent || "";
+  }
+
+  function inlineMarker(el) {
+    const original = inlineOriginalText(el);
+    if (el.tagName === "CODE" || el.tagName === "KBD") return original;
+    if (GrokZh.shouldLeave(original) || GrokZh.isBrand(original)) return original;
+    return lookup(original) || original;
+  }
+
+  function directCodeSlots(el) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.closest("code, kbd, pre")) return null;
+    const codes = [];
+    const slots = [[]];
+    for (const node of el.childNodes) {
+      if (node.nodeType === 1) {
+        if (!isInlinePart(node) || node.children.length) return null;
+        codes.push(node);
+        slots.push([]);
+      } else if (node.nodeType === 3) {
+        slots[slots.length - 1].push(node);
+      } else if (node.nodeType !== 8) {
+        return null;
+      }
+    }
+    if (!codes.length) return null;
+    return { codes, slots };
+  }
+
+  function slotOriginal(nodes) {
+    return nodes.map((node) => (node.__grokOrig != null ? node.__grokOrig : node.data)).join("");
+  }
+
+  function writeSlot(nodes, value, parent, before) {
+    if (!nodes.length) {
+      if (!value) return;
+      const created = document.createTextNode(value);
+      created.__grokOrig = "";
+      created.__grokApplied = value;
+      created.__grokGen = generation;
+      steady.add(created);
+      parent.insertBefore(created, before);
+      return;
+    }
+    if (nodes[0].__grokOrig == null) nodes[0].__grokOrig = nodes[0].data;
+    nodes[0].__grokApplied = value;
+    nodes[0].__grokMiss = null;
+    nodes[0].__grokPendingMt = null;
+    nodes[0].__grokGen = generation;
+    steady.add(nodes[0]);
+    if (nodes[0].data !== value) nodes[0].data = value;
+    for (let index = 1; index < nodes.length; index += 1) {
+      const extra = nodes[index];
+      if (extra.__grokOrig == null) extra.__grokOrig = extra.data;
+      extra.__grokApplied = "";
+      extra.__grokMiss = null;
+      extra.__grokPendingMt = null;
+      extra.__grokGen = generation;
+      steady.add(extra);
+      if (extra.data !== "") extra.data = "";
+    }
+  }
+
+  function translateCodeWrapped(el) {
+    const grouped = directCodeSlots(el);
+    if (!grouped || !state.enabled) return false;
+    const { codes, slots } = grouped;
+    let source = "";
+    const markers = codes.map(inlineMarker);
+    for (let index = 0; index < codes.length; index += 1) {
+      source += slotOriginal(slots[index]);
+      source += inlineOriginalText(codes[index]);
+    }
+    source += slotOriginal(slots[codes.length] || []);
+    if (!source.trim()) return false;
+    const translated = lookup(source);
+    if (!translated) return false;
+    let rest = translated;
+    const pieces = [];
+    for (const snippet of markers) {
+      if (!snippet) return false;
+      const at = rest.indexOf(snippet);
+      if (at < 0) return false;
+      pieces.push(rest.slice(0, at));
+      rest = rest.slice(at + snippet.length);
+    }
+    pieces.push(rest);
+    if (pieces.length !== slots.length) return false;
+    for (let index = 0; index < codes.length; index += 1) {
+      if (codes[index].tagName === "A") paintInline(codes[index], markers[index]);
+    }
+    for (let index = 0; index < slots.length; index += 1) {
+      writeSlot(slots[index], pieces[index], el, codes[index] || null);
+    }
+    return true;
+  }
+
+  function paintInline(el, value) {
+    const textNodes = [...el.childNodes].filter((node) => node.nodeType === 3);
+    if (textNodes.length !== 1) return;
+    if (textNodes[0].__grokOrig == null) textNodes[0].__grokOrig = textNodes[0].data;
+    textNodes[0].__grokApplied = value;
+    textNodes[0].__grokMiss = null;
+    textNodes[0].__grokPendingMt = null;
+    textNodes[0].__grokGen = generation;
+    steady.add(textNodes[0]);
+    if (textNodes[0].data !== value) textNodes[0].data = value;
+  }
+
+  function cellOriginalLabel(cell) {
+    const parts = [];
+    const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    let current;
+    while ((current = walker.nextNode())) {
+      parts.push(current.__grokOrig != null ? current.__grokOrig : current.data);
+    }
+    return GrokZh.normalize(parts.join(" ")).toLowerCase();
+  }
+
+  function isLogoElement(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.tagName === "IMG" || el.tagName === "SVG") return true;
+    if (el.children.length === 1 && (el.children[0].tagName === "IMG" || el.children[0].tagName === "SVG")) {
+      return !GrokZh.normalize(el.textContent);
+    }
+    return false;
+  }
+
+  function isNameColumn(textNode) {
+    const cell = textNode.parentElement && textNode.parentElement.closest("td");
+    if (!cell) return false;
+    const row = cell.parentElement;
+    const table = cell.closest("table");
+    if (!row || !table) return false;
+    const index = [...row.children].indexOf(cell);
+    const headerRow = table.querySelector("thead tr") || table.querySelector("tr");
+    if (!headerRow || index < 0) return false;
+    const header = headerRow.children[index];
+    if (!header || header === cell) return false;
+    const label = cellOriginalLabel(header);
+    return label === "name" || label === "名称";
+  }
+
+  function isTitleBesideLogo(textNode) {
+    const el = textNode.parentElement;
+    if (!el || el.closest("p, code, pre, td, th, button")) return false;
+    const raw = textNode.__grokOrig != null ? textNode.__grokOrig : textNode.data;
+    const text = GrokZh.normalize(raw);
+    if (!text || text.length > 48 || text.split(/\s+/).length > 5) return false;
+    if (GrokZh.normalize(el.textContent).length > 48) return false;
+    const row =
+      el.closest("li, article, [role='listitem'], [role='row']") ||
+      (el.parentElement && el.parentElement.querySelector("img, svg") ? el.parentElement : null);
+    if (!row || !row.querySelector("img, svg")) return false;
+    const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.data || !node.data.trim()) return NodeFilter.FILTER_SKIP;
+        if (node.parentElement && node.parentElement.closest("svg")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const first = walker.nextNode();
+    return !!first && first.parentElement === el;
+  }
+
+  function isProtectedName(textNode) {
+    return isNameColumn(textNode) || isTitleBesideLogo(textNode);
+  }
+
   function translateTextNode(node) {
     if (!node || node.nodeType !== 3 || !node.isConnected) return;
     if (skipText(node)) return;
+    if (isProtectedName(node)) {
+      node.__grokMiss = node.data;
+      node.__grokApplied = null;
+      node.__grokPendingMt = null;
+      node.__grokGen = generation;
+      steady.add(node);
+      return;
+    }
     const current = node.data;
     if (!current || !current.trim()) return;
     if (textSynced(node)) return;
@@ -331,6 +518,7 @@
     }
     if (root.nodeType !== 1 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
+      translateCodeWrapped(root);
       translateAttrs(root);
       if (root.shadowRoot) scan(root.shadowRoot);
     }
@@ -339,6 +527,7 @@
     while ((current = walker.nextNode())) {
       if (current.nodeType === 3) translateTextNode(current);
       else {
+        translateCodeWrapped(current);
         translateAttrs(current);
         if (current.shadowRoot) scan(current.shadowRoot);
       }

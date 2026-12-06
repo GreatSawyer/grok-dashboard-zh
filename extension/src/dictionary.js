@@ -906,7 +906,6 @@ Pending invitations	待处理邀请
 Pending invite	待处理邀请
 Resend invite	重新发送邀请
 Revoke invite	撤销邀请
-Resend	重新发送
 Remove member	移除成员
 Leave team	离开团队
 Team members	团队成员
@@ -2638,6 +2637,101 @@ Wait for external events (GitHub or Origin CI/PR, Slack messages, Linear issues)
 View and modify Cursor CLI configuration settings in ~/.cursor/cli-config.json.	查看并修改 ~/.cursor/cli-config.json 里的 Cursor CLI 配置。
 Modify Cursor/VSCode user settings in settings.json.	修改 settings.json 里的 Cursor/VSCode 用户设置。
 Create walkthrough artifacts (screenshots and screen recordings) that prove code changes work.	创建能证明代码更改有效的走查材料（截图和屏幕录制）。
+
+# Premium overview, Origin, and Cloud Agents
+Getting started	入门
+Set up cloud agents	设置云端代理
+Faster, parallelized agents that test and send demos of their code and let you ship from your phone, Slack, GitHub, and more.	更快的并行代理会测试代码并发送演示，让你从手机、Slack、GitHub 等地方发布。
+Set up	设置
+Connect GitHub or GitLab	连接 GitHub 或 GitLab
+Extend Cursor with plugins	用插件扩展 Cursor
+Connect Slack	连接 Slack
+Invite teammates to your plan	邀请队友加入你的方案
+Turn your personal plan into a team and invite people to work with you.	把你的个人方案变成团队，并邀请别人一起工作。
+Invite teammates	邀请队友
+Jan	1月
+Feb	2月
+Mar	3月
+Apr	4月
+May	5月
+Jun	6月
+Jul	7月
+Aug	8月
+Sep	9月
+Oct	10月
+Nov	11月
+Dec	12月
+How you reach Origin repositories.	你如何访问 Origin 仓库。
+Namespace	命名空间
+The owner segment of every repository URL under /codebase.	/codebase 下每个仓库 URL 中的所有者部分。
+Apps	应用
+Create, browse, and install apps that support your workflow.	创建、浏览并安装支持你工作流的应用。
+Manage your Slack notifications.	管理你的 Slack 通知。
+Your SSH and signing keys	你的 SSH 密钥和签名密钥
+The keys you clone, push and sign commits with on Origin.	你在 Origin 上用于克隆、推送和签署提交的密钥。
+SSH keys	SSH 密钥
+New SSH key	新建 SSH 密钥
+No SSH keys	还没有 SSH 密钥
+Add a key to clone and push Codebase repositories over SSH.	添加密钥，以便通过 SSH 克隆和推送 Codebase 仓库。
+Create agents to edit and run code, asynchronously.	创建智能体，异步编辑并运行代码。
+Runs	运行记录
+New run	新建运行
+Total runs	运行总数
+Success rate	成功率
+Recent runs	最近的运行
+View runs	查看运行
+No runs yet	还没有运行
+No runs	没有运行
+Environments	环境
+Reusable setups your agents start from.	智能体启动时使用的可复用环境。
+New environment	新建环境
+No environments configured	尚未配置环境
+Start setup	开始设置
+Self-hosted machines	自托管机器
+Run Cloud Agents on hardware you manage.	在你管理的硬件上运行云端代理。
+Enable self-hosted machines	启用自托管机器
+When enabled, Cloud Agents can run on machines you manage.	启用后，云端代理可以在你管理的机器上运行。
+Personal machines	个人机器
+Control local agents from mobile and web.	从手机和网页控制本地智能体。
+Enable my machines	启用我的机器
+When enabled, agents started from web, mobile, Slack, and the API can run on your machines.	启用后，从网页、手机、Slack 和 API 启动的智能体可以在你的机器上运行。
+My machines	我的机器
+Start a worker from the Grok Build CLI with agent worker start.	从 Grok Build CLI 启动工作进程，运行 agent worker start。
+Start a worker from the Grok Build CLI with	从 Grok Build CLI 启动工作进程，运行
+No machines connected	没有已连接的机器
+Start one from your terminal to run agents on your own hardware.	从终端启动一台，以便在你自己的硬件上运行智能体。
+No source control connected	尚未连接源代码管理
+Cloud Agents push code to your remote so you can review and merge their changes.	云端代理会把代码推送到你的远程仓库，方便你审查并合并它们的更改。
+Connect source control	连接源代码管理
+Upgrade to configure Cloud Agents	升级后即可配置云端代理
+Cloud Agent preferences are available on plans with Cloud Agents.	只有包含云端代理的方案才能使用云端代理偏好设置。
+Network	网络
+Which hosts your Cloud Agents may reach.	云端代理可以访问哪些主机。
+Allow all sites	允许所有网站
+Credentials used by Cloud Agents started from this account.	从此账户启动的云端代理所使用的凭据。
+Runs history	运行历史
+Loading run activity	正在加载运行活动
+Loading table data	正在加载表格数据
+Trigger	触发方式
+Origin isn't available for you yet	Origin 暂不对你开放
+The address may be mistyped, or it is an organization page and the selected organization can't be opened.	地址可能写错了，或者这是组织页面，而当前所选组织无法打开。
+No secrets	还没有机密
+Go to overview	前往概览
+Collapse sidebar	收起侧栏
+Resize sidebar	调整侧栏大小
+Status messages	状态消息
+Products	产品
+Extend the agent with skills, subagents, MCP servers, hooks, rules and commands.	用技能、子智能体、MCP 服务器、钩子、规则和命令扩展智能体。
+Find apps like GitHub and Slack in Integrations.	在集成中查找 GitHub 和 Slack 这类应用。
+Your marketplaces	你的市场
+Developer Tools	开发者工具
+Communication	沟通
+Productivity	效率
+Data	数据
+Design	设计
+Marketing	营销
+Sales	销售
+Infrastructure	基础设施
 `;
 
   function parsePairs(raw) {
@@ -2659,6 +2753,96 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
   }
 
   const PAIRS = parsePairs(RAW);
+
+  const BRANDS = new Set(
+    [
+      "resend",
+      "x",
+      "slack",
+      "github",
+      "gitlab",
+      "google drive",
+      "gmail",
+      "google calendar",
+      "datadog",
+      "atlassian",
+      "jira",
+      "confluence",
+      "linear",
+      "notion",
+      "figma",
+      "stripe",
+      "vercel",
+      "sentry",
+      "pagerduty",
+      "supabase",
+      "cloudflare",
+      "cursor",
+      "grok",
+      "grok build",
+      "grok bot",
+      "grok origin",
+      "origin",
+      "codebase",
+      "microsoft teams",
+      "outlook",
+      "onedrive",
+      "sharepoint",
+      "zoom",
+      "discord",
+      "asana",
+      "hubspot",
+      "salesforce",
+      "intercom",
+      "zendesk",
+      "postgres",
+      "mongodb",
+      "redis",
+      "aws",
+      "azure",
+      "docker",
+      "kubernetes",
+      "npm",
+      "openai",
+      "anthropic",
+      "perplexity",
+      "exa",
+      "firecrawl",
+      "browserbase",
+      "context7",
+      "playwright",
+      "twilio",
+      "shopify",
+      "airtable",
+      "dropbox",
+      "box",
+      "canva",
+      "monday.com",
+      "trello",
+      "clickup",
+      "granola",
+      "hex",
+      "snowflake",
+      "databricks",
+      "bigquery",
+      "posthog",
+      "amplitude",
+      "mixpanel",
+      "segment",
+      "webflow",
+      "wordpress",
+      "netlify",
+      "render",
+      "railway",
+      "fly.io",
+      "neon",
+      "planetscale",
+      "prisma",
+      "clerk",
+      "auth0",
+      "okta",
+    ].map((item) => item.toLowerCase())
+  );
 
   const PRESERVE = new Set(
     [
@@ -2760,6 +2944,8 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
       "eve",
       "helios",
       "rest",
+      "origin",
+      "tab",
     ].map((item) => item.toLowerCase())
   );
 
@@ -2841,6 +3027,36 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
   }
 
   const PATTERNS = [
+    {
+      re: /^(\d+)\s+installed$/i,
+      fn(match) {
+        return `已安装 ${match[1]} 个`;
+      },
+    },
+    {
+      re: /^All\s+(\d+)\s+runs?\s+succeeded$/i,
+      fn(match) {
+        return `全部 ${match[1]} 次运行已成功`;
+      },
+    },
+    {
+      re: /^(\d+)\s+of\s+(\d+)\s+runs?\s+succeeded$/i,
+      fn(match) {
+        return `${match[2]} 次运行中有 ${match[1]} 次成功`;
+      },
+    },
+    {
+      re: /^([\d,]+)\s+runs\s*[·•]\s*(\d+(?:\.\d+)?)%\s*success$/i,
+      fn(match) {
+        return `${match[1]} 次运行 · ${match[2]}% 成功`;
+      },
+    },
+    {
+      re: /^(\d+)\/(\d+)$/,
+      fn(match) {
+        return `${match[1]}/${match[2]}`;
+      },
+    },
     {
       re: /^Resets\s+([A-Za-z]+\s+\d{1,2})\s*[·•]\s*Set monthly limit$/i,
       fn(match) {
@@ -3402,7 +3618,7 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
 
     function translateToken(raw) {
       const key = normalize(raw);
-      if (!key) return null;
+      if (!key || BRANDS.has(key.toLowerCase())) return null;
       if (customIndex.exact.has(key)) return customIndex.exact.get(key);
       if (builtin.exact.has(key)) return builtin.exact.get(key);
       const folded = key.toLowerCase();
@@ -3413,7 +3629,7 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
 
     function lookup(raw) {
       const key = normalize(raw);
-      if (!key) return null;
+      if (!key || BRANDS.has(key.toLowerCase())) return null;
       const direct = translateToken(key);
       if (direct) return direct;
       if (PRESERVE.has(key.toLowerCase())) return null;
@@ -3429,10 +3645,15 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
     return lookup;
   }
 
+  function isBrand(raw) {
+    const key = normalize(raw).toLowerCase();
+    return !!key && BRANDS.has(key);
+  }
+
   function shouldLeave(raw) {
     const key = normalize(raw).toLowerCase();
     if (!key) return true;
-    return PRESERVE.has(key);
+    return PRESERVE.has(key) || BRANDS.has(key);
   }
 
   function isDashboardUrl(href) {
@@ -3465,7 +3686,7 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
     if (text.length < 2 || text.length > 180) return false;
     if (!/[A-Za-z]/.test(text)) return false;
     if (/[\u3400-\u9fff]/.test(text)) return false;
-    if (PRESERVE.has(text.toLowerCase())) return false;
+    if (PRESERVE.has(text.toLowerCase()) || BRANDS.has(text.toLowerCase())) return false;
     if (isSensitive(text)) return false;
     if (/^https?:\/\//i.test(text) || /^www\./i.test(text)) return false;
     if (/^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(text)) return false;
@@ -3480,6 +3701,7 @@ Create walkthrough artifacts (screenshots and screen recordings) that prove code
     shouldLeave,
     isSensitive,
     isCandidate,
+    isBrand,
     isDashboardUrl,
     entryCount: builtin.exact.size,
     patternCount: PATTERNS.length,

@@ -107,7 +107,7 @@ async function main() {
 
     assert.equal(await page.locator("#secret").inputValue(), "crsr_abcdefghijklmnopqrstuvwxyz012345");
     assert.equal((await page.locator("#key-value").textContent()).trim(), "crsr_abcdefghijklmnopqrstuvwxyz012345");
-    assert.match(await page.locator("code").textContent(), /const label = "Save"/);
+    assert.match(await page.locator("pre code").textContent(), /const label = "Save"/);
     assert.equal((await page.locator("#editable").textContent()).trim(), "Delete");
     assert.equal((await page.locator("#unknown").textContent()).trim(), "Zebrafish quota widget");
 
@@ -131,6 +131,36 @@ async function main() {
       window.dispatchEvent(new PopStateEvent("popstate"));
     });
     await page.waitForFunction(() => document.body.innerText.includes("此页面不可用"));
+
+    await page.click("[data-path='/dashboard/cloud-agents']");
+    await page.waitForFunction(() => document.body.innerText.includes("尚未连接源代码管理"));
+    const workerHint = page.locator("#worker-hint");
+    assert.equal((await workerHint.locator("code").textContent()).trim(), "agent worker start");
+    assert.match(await workerHint.textContent(), /从 Grok Build CLI 启动工作进程，运行 agent worker start。/);
+    assert.equal((await page.locator("#months span").first().textContent()).trim(), "1月");
+    assert.equal((await page.locator("#months span").last().textContent()).trim(), "12月");
+    assert.equal((await page.locator("#progress").textContent()).trim(), "2/4");
+    assert.equal((await page.locator("#tab-label").textContent()).trim(), "Tab");
+    await page.click("[data-path='/dashboard/cloud-agents/runs']");
+    await page.waitForFunction(() => document.body.innerText.includes("1,284 次运行 · 96.5% 成功"));
+    await page.waitForFunction(() => document.body.innerText.includes("11月30日至2026年12月6日"));
+    await page.waitForFunction(() => document.body.innerText.includes("全部 1 次运行已成功"));
+    await page.waitForFunction(() => document.body.innerText.includes("4 次运行中有 3 次成功"));
+    await page.click("[data-path='/dashboard/origin']");
+    await page.waitForFunction(() => document.body.innerText.includes("Origin 暂不对你开放"));
+    assert.equal((await page.locator("#origin-title").textContent()).trim(), "Origin");
+    assert.equal((await page.locator("#installed").textContent()).trim(), "已安装 4 个");
+
+    await page.click("[data-path='/dashboard/plugins']");
+    await page.waitForFunction(() => document.body.innerText.includes("用技能、子智能体、MCP 服务器、钩子、规则和命令扩展智能体。"));
+    await page.waitForFunction(() => document.body.innerText.includes("在集成中查找 GitHub 和 Slack 这类应用。"));
+    assert.equal((await page.locator("#plugin-resend").textContent()).trim(), "Resend");
+    assert.equal((await page.locator("#plugin-linear").textContent()).trim(), "Linear");
+    assert.equal((await page.locator("#plugin-share").textContent()).trim(), "Share");
+    assert.equal((await page.locator("#named-key").textContent()).trim(), "Share");
+    assert.equal((await page.locator("#share-button").textContent()).trim(), "分享");
+    assert.equal((await page.locator("#find-apps a").textContent()).trim(), "集成");
+    assert.match(await page.locator("body").innerText(), /开发者工具/);
 
     await page.click("[data-path='/chat']");
     await page.waitForFunction(() => document.getElementById("chat-shell").hidden === false);
