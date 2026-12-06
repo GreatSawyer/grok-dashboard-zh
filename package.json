@@ -1,6 +1,6 @@
 {
   "name": "grok-dashboard-zh",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "把 grok.com/dashboard 本地化为简体中文的 Manifest V3 扩展。",

@@ -45,6 +45,10 @@ const cases = [
   ["3 of 4 runs succeeded", "4 次运行中有 3 次成功"],
   ["1,284 runs · 96.5% success", "1,284 次运行 · 96.5% 成功"],
   ["2/4", "2/4"],
+  ["Set monthly limit", "设置每月上限"],
+  ["Resets Jan 1 ·", "将于 1月1日 重置"],
+  ["Looking for more? Browse the full marketplace ↗", "还想要更多？浏览完整市场"],
+  ["No plugins or MCPs added yet", "还没有添加插件或 MCP"],
   ["Nov 30 – Dec 6, 2026", "11月30日至2026年12月6日"],
   ["Start a worker from the Grok Build CLI with agent worker start.", "从 Grok Build CLI 启动工作进程，运行 agent worker start。"],
 ];

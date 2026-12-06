@@ -45,21 +45,21 @@
       <aside>
         <div class="brand">Grok</div>
         <nav id="nav">
-          <a href="/dashboard/" data-path="/dashboard/">Overview</a>
-          <a href="/dashboard/my-settings" data-path="/dashboard/my-settings">My settings</a>
-          <a href="/dashboard/api-keys" data-path="/dashboard/api-keys">API keys</a>
-          <a href="/dashboard/logs" data-path="/dashboard/logs">Logs</a>
-          <a href="/dashboard/models" data-path="/dashboard/models">Models</a>
-          <a href="/dashboard/voice/library" data-path="/dashboard/voice/library">Voice library</a>
-          <a href="/dashboard/billing" data-path="/dashboard/billing">Billing</a>
-          <a href="/dashboard/billing/invoices" data-path="/dashboard/billing/invoices">Invoices</a>
-          <a href="/dashboard/usage" data-path="/dashboard/usage">Usage</a>
-          <a href="/dashboard/members" data-path="/dashboard/members">Members</a>
-          <a href="/dashboard/plugins" data-path="/dashboard/plugins">Plugins</a>
-          <a href="/dashboard/shared-resources/apps" data-path="/dashboard/shared-resources/apps">Shared resources</a>
-          <a href="/dashboard/cloud-agents" data-path="/dashboard/cloud-agents">Cloud Agents</a>
-          <a href="/dashboard/origin" data-path="/dashboard/origin">Origin</a>
-          <a href="/chat" data-path="/chat">Chat</a>
+          <a href="/dashboard/" data-path="/dashboard/"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Overview</a>
+          <a href="/dashboard/my-settings" data-path="/dashboard/my-settings"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>My settings</a>
+          <a href="/dashboard/api-keys" data-path="/dashboard/api-keys"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>API keys</a>
+          <a href="/dashboard/logs" data-path="/dashboard/logs"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Logs</a>
+          <a href="/dashboard/models" data-path="/dashboard/models"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Models</a>
+          <a href="/dashboard/voice/library" data-path="/dashboard/voice/library"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Voice library</a>
+          <a href="/dashboard/billing" data-path="/dashboard/billing"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Billing</a>
+          <a href="/dashboard/billing/invoices" data-path="/dashboard/billing/invoices"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Invoices</a>
+          <a href="/dashboard/usage" data-path="/dashboard/usage"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Usage</a>
+          <a href="/dashboard/members" data-path="/dashboard/members"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Members</a>
+          <a href="/dashboard/plugins" data-path="/dashboard/plugins"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Plugins</a>
+          <a href="/dashboard/shared-resources/apps" data-path="/dashboard/shared-resources/apps"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Shared resources</a>
+          <a href="/dashboard/cloud-agents" data-path="/dashboard/cloud-agents"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Cloud Agents</a>
+          <a href="/dashboard/origin" data-path="/dashboard/origin"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Origin</a>
+          <a href="/chat" data-path="/chat"><svg viewBox="0 0 8 8" width="12" height="12" aria-hidden="true"><circle cx="4" cy="4" r="3"></circle></svg>Chat</a>
         </nav>
         <button class="upgrade primary" id="open-upgrade" type="button" title="Upgrade to Premium">Upgrade to Premium</button>
         <button class="account" type="button">GB / Grok Bot / Free</button>
@@ -97,7 +97,7 @@
             <article class="card">
               <h2>Additional usage</h2>
               <p>$0.00 used this month</p>
-              <p>Resets Jan 1 · Set monthly limit</p>
+              <p><span id="reset-date">Resets Jan 1 · </span><span id="set-limit">Set monthly limit</span></p>
               <p>Credit balance</p>
               <p>$0.00</p>
               <div class="actions">
@@ -274,7 +274,9 @@
           <h1>Plugins</h1>
           <p>Extend the agent with skills, subagents, MCP servers, hooks, rules and commands.</p>
           <p id="find-apps">Find apps like GitHub and Slack in <a href="/dashboard/integrations">Integrations</a>.</p>
-          <p>Looking for more? Browse the full marketplace</p>
+          <p id="marketplace">Looking for more? Browse the full marketplace ↗</p>
+          <p>No plugins or MCPs added yet</p>
+          <p>Plugins and MCPs appear here once they are added.</p>
           <p>Your marketplaces</p>
           <p>Developer Tools</p>
           <ul>

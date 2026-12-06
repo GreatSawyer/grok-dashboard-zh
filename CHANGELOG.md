@@ -1,5 +1,10 @@
 # 更新记录
 
+## 1.2.1
+
+- 侧栏导航恢复翻译。名称保护只作用于主内容里带 `<img>` 徽标的卡片标题，以及表头为 Name 的列。导航、侧栏、菜单、按钮旁边的 SVG 图标不再挡住「Overview」「Billing」这类界面词。
+- 补上单独出现的 `Set monthly limit`，以及带箭头的 “Looking for more? Browse the full marketplace ↗”。
+
 ## 1.2.0
 
 - 补上高级账户概览、云端代理（`/dashboard/cloud-agents` 与运行记录）、Origin（`/dashboard/origin`）和未找到页面上的英文。

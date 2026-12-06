@@ -82,6 +82,13 @@ async function main() {
 
     await worker.evaluate(() => chrome.storage.local.set({ enabled: true }));
     await page.waitForFunction(() => document.body.innerText.includes("欢迎，Grok。"));
+    assert.equal((await page.locator("#nav a[data-path='/dashboard/']").innerText()).trim(), "概览");
+    assert.equal((await page.locator("#nav a[data-path='/dashboard/my-settings']").innerText()).trim(), "我的设置");
+    assert.equal((await page.locator("#nav a[data-path='/dashboard/billing']").innerText()).trim(), "账单");
+    assert.equal((await page.locator("#nav a[data-path='/dashboard/plugins']").innerText()).trim(), "插件");
+    assert.equal((await page.locator("#nav a[data-path='/dashboard/origin']").innerText()).trim(), "Origin");
+    assert.equal((await page.locator("#set-limit").textContent()).trim(), "设置每月上限");
+    assert.match((await page.locator("#reset-date").textContent()).trim(), /将于 1月1日 重置/);
     await page.waitForFunction(() => document.body.innerText.includes("每周包含用量"));
     await page.waitForFunction(() => document.body.innerText.includes("将于 12月13日 重置"));
     await page.waitForFunction(() => document.body.innerText.includes("本月已用 $0.00"));
@@ -161,6 +168,9 @@ async function main() {
     assert.equal((await page.locator("#share-button").textContent()).trim(), "分享");
     assert.equal((await page.locator("#find-apps a").textContent()).trim(), "集成");
     assert.match(await page.locator("body").innerText(), /开发者工具/);
+    assert.match((await page.locator("#marketplace").textContent()).trim(), /^还想要更多？浏览完整市场/);
+    assert.match(await page.locator("body").innerText(), /还没有添加插件或 MCP/);
+    assert.match(await page.locator("body").innerText(), /添加之后，插件和 MCP 会显示在这里。/);
 
     await page.click("[data-path='/chat']");
     await page.waitForFunction(() => document.getElementById("chat-shell").hidden === false);

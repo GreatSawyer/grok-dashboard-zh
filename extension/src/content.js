@@ -388,15 +388,18 @@
 
   function isTitleBesideLogo(textNode) {
     const el = textNode.parentElement;
-    if (!el || el.closest("p, code, pre, td, th, button")) return false;
+    if (!el) return false;
+    if (el.closest("p, code, pre, td, th, button, a, nav, aside, header, [role='navigation'], [role='menu'], [role='menubar'], [role='tablist'], [role='tab']")) {
+      return false;
+    }
+    if (!el.closest("main, [role='main']")) return false;
     const raw = textNode.__grokOrig != null ? textNode.__grokOrig : textNode.data;
     const text = GrokZh.normalize(raw);
     if (!text || text.length > 48 || text.split(/\s+/).length > 5) return false;
     if (GrokZh.normalize(el.textContent).length > 48) return false;
-    const row =
-      el.closest("li, article, [role='listitem'], [role='row']") ||
-      (el.parentElement && el.parentElement.querySelector("img, svg") ? el.parentElement : null);
-    if (!row || !row.querySelector("img, svg")) return false;
+    const row = el.closest("li, article, [role='listitem'], [role='row']");
+    if (!row || row.closest("nav, aside, header, [role='navigation'], [role='menu']")) return false;
+    if (!row.querySelector("img")) return false;
     const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (!node.data || !node.data.trim()) return NodeFilter.FILTER_SKIP;

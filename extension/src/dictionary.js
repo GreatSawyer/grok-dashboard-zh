@@ -2724,6 +2724,8 @@ Products	产品
 Extend the agent with skills, subagents, MCP servers, hooks, rules and commands.	用技能、子智能体、MCP 服务器、钩子、规则和命令扩展智能体。
 Find apps like GitHub and Slack in Integrations.	在集成中查找 GitHub 和 Slack 这类应用。
 Your marketplaces	你的市场
+Set monthly limit	设置每月上限
+Looking for more? Browse the full marketplace ↗	还想要更多？浏览完整市场
 Developer Tools	开发者工具
 Communication	沟通
 Productivity	效率
@@ -3058,13 +3060,19 @@ Infrastructure	基础设施
       },
     },
     {
+      re: /^Looking for more\?\s*Browse the full marketplace[\s↗→]*$/i,
+      fn() {
+        return "还想要更多？浏览完整市场";
+      },
+    },
+    {
       re: /^Resets\s+([A-Za-z]+\s+\d{1,2})\s*[·•]\s*Set monthly limit$/i,
       fn(match) {
         return `将于 ${zhMonthDay(match[1])} 重置 · 设置每月上限`;
       },
     },
     {
-      re: /^Resets\s+([A-Za-z]+\s+\d{1,2})$/i,
+      re: /^Resets\s+([A-Za-z]+\s+\d{1,2})\s*[·•]?\s*$/i,
       fn(match) {
         return `将于 ${zhMonthDay(match[1])} 重置`;
       },
