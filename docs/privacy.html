@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 · Grok 仪表盘中文</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      color: #1a1a1a;
+      background: #fafafa;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+    h1 { font-size: 1.75rem; line-height: 1.3; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    p, li { font-size: 0.98rem; }
+    .meta { color: #555; margin: 0 0 2rem; }
+    .notice {
+      background: #f3f3f0;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0 0 2rem;
+    }
+    a { color: #0b57d0; }
+    ul { padding-left: 1.25rem; }
+    hr { border: 0; border-top: 1px solid #e6e6e6; margin: 3rem 0; }
+    .en h1, .en h2 { font-family: Georgia, "Times New Roman", serif; }
+    .en, .en p, .en li { font-family: Georgia, "Times New Roman", serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>隐私政策</h1>
+    <p class="meta">Grok 仪表盘中文（浏览器扩展）<br>生效日期：2026 年 12 月 6 日</p>
+    <p class="notice">本扩展是独立的开源项目，不是 xAI 或 Grok 的官方产品，也未经其授权或认可。Grok 是 xAI 的商标。</p>
+
+    <h2>我们收集哪些信息</h2>
+    <p>默认情况下，本扩展<strong>不会</strong>把你的数据发送到任何服务器，也不会创建账户、投放广告或出售数据。</p>
+    <p>扩展只在 <code>grok.com</code> 和 <code>www.grok.com</code> 上运行。它会在你的浏览器里读取页面上的界面文案，并用内置词典替换为简体中文。这些文本默认只在本地处理。</p>
+    <p>扩展会使用 Chrome 的本地存储（<code>chrome.storage</code>）保存：</p>
+    <ul>
+      <li>翻译开关是否打开；</li>
+      <li>你在选项页里添加的自定义译文；</li>
+      <li>若你打开「收集未翻译文本」，则保存页面上未匹配到译文的界面文案及其出现次数。</li>
+    </ul>
+    <p>未翻译文本的收集默认关闭。开启后，收集结果仍只存在于本机。扩展不会记录输入框内容、代码块、可编辑区域，也不会记录看起来像电子邮箱或 API 密钥的字符串。你可以通过弹出窗口把收集结果导出为 JSON，该文件只保存在你指定的位置。</p>
+
+    <h2>可选的机器翻译</h2>
+    <p>选项页里的「机器翻译后备」默认关闭。只有在你主动打开，并授予扩展访问 <code>translate.googleapis.com</code> 的权限之后，词典和自定义译文都匹配不到的<strong>短界面文本</strong>才会被发送到 Google 的公开翻译接口，以获取中文后备译文。</p>
+    <p>输入框内容、代码、可编辑区域，以及疑似电子邮箱或 API 密钥的字符串不会被发送。关闭该开关时，扩展会同时移除这项权限。</p>
+    <p>Google 如何处理这些请求，以 Google 自己的政策为准。</p>
+
+    <h2>权限说明</h2>
+    <ul>
+      <li><code>storage</code>：在本地保存上述设置、自定义译文和收集结果。</li>
+      <li><code>https://grok.com/*</code> 与 <code>https://www.grok.com/*</code>：在这些页面读取并替换界面文本。</li>
+      <li><code>https://translate.googleapis.com/*</code>（可选）：仅在你打开机器翻译后备时使用。</li>
+    </ul>
+
+    <h2>数据保留与删除</h2>
+    <p>本扩展没有自己的服务器，因此没有需要你申请删除的远程副本。卸载扩展，或在浏览器中清除该扩展的数据，即可删除本地保存的设置、自定义译文和收集结果。你也可以在选项页中自行删除自定义译文。</p>
+
+    <h2>政策变更</h2>
+    <p>若本政策有重大变更，我们会更新本页的生效日期，并在项目仓库的发布说明中注明。最新版本以本页为准。</p>
+
+    <h2>联系我们</h2>
+    <p>如有隐私方面的问题，请通过 GitHub 仓库的 Issues 联系维护者：<a href="https://github.com/GreatSawyer/grok-dashboard-zh/issues">github.com/GreatSawyer/grok-dashboard-zh/issues</a>。</p>
+    <p>开源仓库：<a href="https://github.com/GreatSawyer/grok-dashboard-zh">github.com/GreatSawyer/grok-dashboard-zh</a></p>
+
+    <hr>
+    <section class="en">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Grok Dashboard Chinese (browser extension)<br>Effective date: 6 December 2026</p>
+      <p class="notice">This extension is an independent open-source project. It is not an official xAI or Grok product, and is not authorized or endorsed by them. Grok is a trademark of xAI.</p>
+
+      <h2>Information we handle</h2>
+      <p>By default, this extension does <strong>not</strong> send your data to any server. It does not create accounts, show ads, or sell data.</p>
+      <p>It runs only on <code>grok.com</code> and <code>www.grok.com</code>. It reads user-interface text in your browser and replaces it with Simplified Chinese using a built-in dictionary. That text stays on your device unless you turn on the optional feature below.</p>
+      <p>The extension uses Chrome local storage (<code>chrome.storage</code>) to save:</p>
+      <ul>
+        <li>whether translation is enabled;</li>
+        <li>custom translations you add on the options page;</li>
+        <li>if you enable “collect untranslated text,” unmatched interface strings and how often they appear.</li>
+      </ul>
+      <p>Untranslated-text collection is off by default and remains on your device. The extension does not record values in input fields, code blocks, or editable areas, and it skips strings that look like email addresses or API keys. You may export the collected strings as a JSON file to a location you choose.</p>
+
+      <h2>Optional machine translation</h2>
+      <p>The “machine translation fallback” option is off by default. Only if you turn it on and grant access to <code>translate.googleapis.com</code> will short interface strings that are not in the dictionary or your custom translations be sent to Google’s public translation endpoint to obtain a fallback.</p>
+      <p>Input values, code, editable content, and strings that look like email addresses or API keys are not sent. Turning the option off also removes that permission.</p>
+      <p>Google’s handling of those requests is governed by Google’s own policies.</p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><code>storage</code>: save the settings, custom translations, and collection results described above, locally.</li>
+        <li><code>https://grok.com/*</code> and <code>https://www.grok.com/*</code>: read and replace interface text on those pages.</li>
+        <li><code>https://translate.googleapis.com/*</code> (optional): used only when machine-translation fallback is enabled.</li>
+      </ul>
+
+      <h2>Retention and deletion</h2>
+      <p>This extension has no backend server, so there is no remote copy to request for deletion. Uninstalling the extension, or clearing its data in the browser, removes locally stored settings, custom translations, and collection results. You can also delete custom translations on the options page.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes in a material way, we will update the effective date on this page and note it in the project’s release notes. The version on this page is the current one.</p>
+
+      <h2>Contact</h2>
+      <p>For privacy questions, please open an issue at <a href="https://github.com/GreatSawyer/grok-dashboard-zh/issues">github.com/GreatSawyer/grok-dashboard-zh/issues</a>.</p>
+      <p>Source code: <a href="https://github.com/GreatSawyer/grok-dashboard-zh">github.com/GreatSawyer/grok-dashboard-zh</a></p>
+    </section>
+  </main>
+</body>
+</html>
