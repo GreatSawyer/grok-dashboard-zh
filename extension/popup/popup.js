@@ -10,13 +10,7 @@ const dictEl = document.querySelector("#dict");
 dictEl.textContent = `内置 ${globalThis.GrokZh.entryCount} 条`;
 
 function isDashboard(href) {
-  try {
-    const url = new URL(href);
-    const host = url.hostname.replace(/^www\./, "");
-    return host === "grok.com" && (url.pathname === "/dashboard" || url.pathname.startsWith("/dashboard/"));
-  } catch (err) {
-    return false;
-  }
+  return globalThis.GrokZh.isDashboardUrl(href);
 }
 
 async function readState() {

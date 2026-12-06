@@ -4,233 +4,227 @@
     <meta charset="UTF-8" />
     <title>Dashboard</title>
     <style>
-      :root {
-        color-scheme: light;
-        font-family: "Segoe UI", "WenQuanYi Micro Hei", "Noto Sans SC", sans-serif;
-      }
+      :root { color-scheme: light; font-family: "Segoe UI", "WenQuanYi Micro Hei", "Noto Sans SC", sans-serif; }
       * { box-sizing: border-box; }
       body { margin: 0; background: #efeae2; color: #1c1915; }
       .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-      aside {
-        background: #1c1915;
-        color: #f6f1e8;
-        padding: 18px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .brand { font-weight: 700; letter-spacing: 0.04em; margin-bottom: 10px; }
-      nav { display: flex; flex-direction: column; gap: 4px; }
-      nav a, aside button {
-        color: inherit;
-        text-decoration: none;
-        background: transparent;
-        border: 0;
-        text-align: left;
-        font: inherit;
-        padding: 8px 10px;
-        border-radius: 8px;
-        cursor: pointer;
-      }
-      nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.1); }
-      aside button { margin-top: auto; }
-      main { padding: 22px 28px 32px; }
-      header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+      aside { background: #1c1915; color: #f6f1e8; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+      .brand { font-weight: 700; margin-bottom: 8px; }
+      nav { display: flex; flex-direction: column; gap: 2px; }
+      nav a, aside button, .account { color: inherit; background: transparent; border: 0; text-align: left; font: inherit; padding: 7px 10px; border-radius: 8px; cursor: pointer; text-decoration: none; }
+      nav a[aria-current="page"] { background: rgba(255,255,255,.1); }
+      .account { margin-top: auto; }
+      aside .upgrade { margin-top: 12px; }
+      main { padding: 20px 28px 32px; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
       h1 { margin: 0; font-size: 28px; }
-      .search {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      input[type="search"] {
-        border: 1px solid #ddd4c8;
-        background: #fff;
-        border-radius: 9px;
-        padding: 8px 10px;
-        min-width: 220px;
-        font: inherit;
-      }
-      .icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        border: 1px solid #ddd4c8;
-        background: #fff;
-        cursor: pointer;
-      }
-      .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; margin-top: 18px; }
-      .card {
-        background: #fffdf9;
-        border: 1px solid #e5dcd0;
-        border-radius: 14px;
-        padding: 16px;
-      }
-      .card h2 { margin: 0 0 8px; font-size: 14px; color: #6d645b; font-weight: 600; }
-      .plan { font-size: 22px; margin: 0 0 6px; }
-      .meta { color: #6d645b; margin: 0; }
-      .actions { display: flex; gap: 8px; margin-top: 14px; }
-      button.primary, button.ghost, button.linkish {
-        border-radius: 9px;
-        padding: 8px 12px;
-        font: inherit;
-        cursor: pointer;
-      }
+      h2 { margin: 0 0 8px; font-size: 14px; color: #6d645b; font-weight: 600; }
+      .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; margin-top: 16px; }
+      .card { background: #fffdf9; border: 1px solid #e5dcd0; border-radius: 14px; padding: 16px; }
+      .tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+      .tile strong { display: block; margin-bottom: 4px; }
+      .meta { color: #6d645b; margin: 4px 0; }
+      .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+      button.primary, button.ghost { border-radius: 9px; padding: 8px 12px; font: inherit; cursor: pointer; }
       button.primary { background: #b94a24; color: white; border: 0; }
-      button.ghost, button.linkish { background: #fff; border: 1px solid #e5dcd0; }
-      .bar { height: 8px; background: #efe6da; border-radius: 99px; overflow: hidden; margin: 10px 0; }
-      .bar span { display: block; width: 80%; height: 100%; background: #b94a24; }
-      table { width: 100%; border-collapse: collapse; font-size: 14px; }
-      th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #efe6da; }
-      th { color: #6d645b; font-weight: 600; }
-      .pill { background: #e7f5ee; color: #17663e; border-radius: 99px; padding: 2px 8px; font-size: 12px; }
-      #chat-shell { padding: 48px; }
-      #chat-shell h1 { margin-bottom: 8px; }
+      button.ghost { background: #fff; border: 1px solid #e5dcd0; }
+      .bar { height: 8px; background: #efe6da; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+      .bar span { display: block; width: 8%; height: 100%; background: #b94a24; }
+      a { color: #8a3418; }
       [hidden] { display: none !important; }
-      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-      .secret { font-family: ui-monospace, monospace; font-size: 12px; }
+      code, pre, .secret { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      #upgrade-modal { position: fixed; inset: 0; background: rgba(28,25,21,.45); display: grid; place-items: center; }
+      #upgrade-modal[hidden] { display: none !important; }
+      .modal { width: min(560px, calc(100% - 48px)); background: #fffdf9; border-radius: 16px; padding: 18px; }
+      .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #efe6da; }
     </style>
   </head>
   <body>
+    <a href="#main" id="skip">Skip to content</a>
     <div id="dash-shell" class="shell">
       <aside>
         <div class="brand">Grok</div>
         <nav id="nav">
-          <a href="/dashboard" data-path="/dashboard">Overview</a>
-          <a href="/dashboard/settings" data-path="/dashboard/settings">Settings</a>
-          <a href="/dashboard/members" data-path="/dashboard/members">Members</a>
+          <a href="/dashboard/" data-path="/dashboard/">Overview</a>
+          <a href="/dashboard/my-settings" data-path="/dashboard/my-settings">My settings</a>
+          <a href="/dashboard/api-keys" data-path="/dashboard/api-keys">API keys</a>
+          <a href="/dashboard/logs" data-path="/dashboard/logs">Logs</a>
+          <a href="/dashboard/models" data-path="/dashboard/models">Models</a>
+          <a href="/dashboard/voice/library" data-path="/dashboard/voice/library">Voice library</a>
+          <a href="/dashboard/billing" data-path="/dashboard/billing">Billing</a>
+          <a href="/dashboard/billing/invoices" data-path="/dashboard/billing/invoices">Invoices</a>
           <a href="/dashboard/usage" data-path="/dashboard/usage">Usage</a>
-          <a href="/dashboard/billing" data-path="/dashboard/billing">Billing & invoices</a>
-          <a href="/dashboard/api-keys" data-path="/dashboard/api-keys">API Keys</a>
-          <a href="/dashboard/integrations" data-path="/dashboard/integrations">Integrations</a>
-          <a href="/dashboard/cloud-agents" data-path="/dashboard/cloud-agents">Cloud Agents</a>
+          <a href="/dashboard/members" data-path="/dashboard/members">Members</a>
+          <a href="/dashboard/plugins/skills" data-path="/dashboard/plugins/skills">Plugins</a>
+          <a href="/dashboard/shared-resources/apps" data-path="/dashboard/shared-resources/apps">Shared resources</a>
           <a href="/chat" data-path="/chat">Chat</a>
         </nav>
-        <button id="signout" type="button">Sign out</button>
+        <button class="upgrade primary" id="open-upgrade" type="button" title="Upgrade to Premium">Upgrade to Premium</button>
+        <button class="account" type="button">GB / Grok Bot / Free</button>
       </aside>
-      <main>
-        <header>
-          <h1 id="page-title">Overview</h1>
-          <div class="search">
-            <input id="search" type="search" placeholder="Search members" value="" />
-            <button id="closer" class="icon" type="button" aria-label="Close" title="Close">×</button>
-          </div>
-        </header>
-
-        <section data-route="/dashboard">
+      <main id="main">
+        <section data-route="/dashboard/">
+          <header>
+            <h1>Overview</h1>
+            <button class="ghost" type="button" id="upgrade-inline">Upgrade</button>
+          </header>
+          <p class="meta" id="welcome">Welcome, Grok.</p>
           <div class="grid">
             <article class="card">
-              <h2>Current plan</h2>
-              <p class="plan">Premium</p>
-              <p class="meta">$30 / month</p>
-              <p class="meta">Renews on March 12, 2026</p>
-              <p class="meta">3 days ago</p>
-              <p class="meta">12 members</p>
-              <div class="actions">
-                <button class="primary" type="button">Upgrade</button>
-                <button class="ghost" type="button">Manage subscription</button>
-              </div>
+              <h2>Weekly included usage</h2>
+              <p class="plan">Free</p>
+              <div class="bar"><span></span></div>
+              <p>0% used</p>
+              <p>Resets Dec 13</p>
             </article>
             <article class="card">
-              <h2>Included usage</h2>
-              <div class="bar"><span></span></div>
-              <p class="meta">80% used</p>
-              <p class="meta">Last 7 days</p>
-              <button id="load-activity" class="ghost" type="button">Load activity</button>
-              <div id="activity"></div>
+              <h2>Additional usage</h2>
+              <p>$0.00 used this month</p>
+              <p>Resets Jan 1 · Set monthly limit</p>
+              <p>Credit balance</p>
+              <p>$0.00</p>
+              <div class="actions">
+                <button class="ghost" type="button">Auto top-up</button>
+                <button class="primary" type="button">Buy credits</button>
+              </div>
             </article>
           </div>
-          <article class="card" style="margin-top: 14px">
-            <h2>Members</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Ada Lovelace</td>
-                  <td>ada@example.com</td>
-                  <td>Admin</td>
-                  <td><span class="pill">Active</span></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="tiles">
+            <article class="card tile"><strong>Grok Build</strong><span>Coding agents for ambitious software.</span></article>
+            <article class="card tile"><strong>Grok Bot</strong><span>AI teammates you can hand real work to.</span></article>
+            <article class="card tile"><strong>Cloud Agents</strong><span>Agents that work on your code in the cloud.</span></article>
+          </div>
+          <article class="card" style="margin-top:14px">
+            <h2>Start a team</h2>
+            <p>Start a team, then invite people to work with you.</p>
+            <button class="primary" type="button">Start a team</button>
+          </article>
+        </section>
+
+        <section data-route="/dashboard/my-settings" hidden>
+          <h1>My settings</h1>
+          <p>Manage your profile, appearance, notifications, and privacy.</p>
+          <article class="card">
+            <div class="row"><span>Name</span><button class="ghost" type="button">Edit</button></div>
+            <div class="row"><span>Email</span><span>ada@example.com</span><button class="ghost" type="button">Change</button></div>
+            <div class="row"><span>Photo</span><button class="ghost" type="button">Change</button></div>
+            <p class="meta">Forgot to merge an account? You still can.</p>
+          </article>
+          <article class="card" style="margin-top:12px">
+            <h2>Voice</h2>
+            <p>Speed</p>
+            <p>1x</p>
+            <p>Language</p>
+            <p>Auto-detect</p>
+            <p id="chimes">4 of 4 on</p>
+            <div class="row"><span>Web</span><span>Chrome on Linux</span></div>
+          </article>
+          <article class="card" style="margin-top:12px">
+            <h2>Privacy</h2>
+            <p>Share Data</p>
+            <p id="privacy">Your codebase, prompts, edits and other usage data will be stored and used for training to improve the product. This setting does not cover Grok API usage. <a href="#sales">Contact sales</a> for Grok API privacy. <a href="#privacy">Learn more about privacy</a></p>
+          </article>
+          <article class="card" style="margin-top:12px">
+            <h2>Danger zone</h2>
+            <button class="ghost" type="button">Delete account</button>
+            <p id="unknown">Zebrafish quota widget</p>
+            <label>Delete <input id="secret" type="text" value="crsr_abcdefghijklmnopqrstuvwxyz012345" /></label>
+            <p class="secret" id="key-value">crsr_abcdefghijklmnopqrstuvwxyz012345</p>
+            <pre><code>const label = "Save";</code></pre>
+            <div id="editable" contenteditable="true">Delete</div>
             <div class="actions">
-              <button class="primary" type="button">Invite Members</button>
+              <button class="primary" type="button">Save</button>
+              <button class="ghost" type="button">Cancel</button>
             </div>
-          </article>
-        </section>
-
-        <section data-route="/dashboard/billing" hidden>
-          <article class="card">
-            <h2>Payment details</h2>
-            <p>Additional usage credits</p>
-            <div class="actions">
-              <button class="primary" type="button">Buy credits</button>
-              <button class="ghost" type="button">Add payment method</button>
-              <button id="reveal-note" class="linkish" type="button">Reveal note</button>
-            </div>
-            <div id="billing-extra"></div>
-            <h2>Invoices</h2>
-            <p>Credit grants</p>
-            <p>Monthly additional usage limit</p>
-          </article>
-        </section>
-
-        <section data-route="/dashboard/members" hidden>
-          <article class="card">
-            <h2>Invite members</h2>
-            <p>4 seats</p>
-            <button class="primary" type="button">Send invite</button>
-          </article>
-        </section>
-
-        <section data-route="/dashboard/usage" hidden>
-          <article class="card">
-            <h2>Usage</h2>
-            <p>Export CSV</p>
-            <p>Input tokens</p>
           </article>
         </section>
 
         <section data-route="/dashboard/api-keys" hidden>
-          <article class="card">
-            <h2>API Keys</h2>
-            <p>You won't see this key again</p>
-            <button class="primary" type="button">New API Key</button>
+          <h1>API keys</h1>
+          <p>Create, rotate, and revoke your API keys.</p>
+          <p>No personal API keys yet</p>
+          <button class="primary" type="button">Create API key</button>
+          <article class="card" style="margin-top:12px">
+            <h2>New API key</h2>
+            <p>Choose a key type. The secret is shown once after the key is created.</p>
+            <p>Grok API</p>
+            <p>Add a payment method to create Grok API keys.</p>
           </article>
         </section>
 
-        <section data-route="/dashboard/settings" hidden>
+        <section data-route="/dashboard/billing" hidden>
+          <h1>Billing</h1>
+          <p>Billing & invoices</p>
           <article class="card">
-            <h2>Privacy Mode</h2>
-            <p>Active Sessions</p>
+            <h2>Current plan</h2>
+            <p>Free</p>
+            <h2>Payment details</h2>
+            <p>Add a payment method to edit your billing information. The name, address and tax ID are saved on it.</p>
             <div class="actions">
-              <button class="primary" type="button">Save</button>
-              <button class="ghost" type="button">Cancel</button>
-              <button class="linkish" type="button">Sign out everywhere</button>
+              <button class="primary" type="button">Add payment method</button>
+              <button class="ghost" id="reveal-note" type="button">Show details</button>
             </div>
-            <p id="unknown">Zebrafish quota widget</p>
-            <label>
-              Delete
-              <input id="secret" type="text" value="crsr_abcdefghijklmnopqrstuvwxyz012345" />
-            </label>
-            <p class="secret" id="key-value">crsr_abcdefghijklmnopqrstuvwxyz012345</p>
-            <pre><code>const label = "Save";</code></pre>
-            <div id="editable" contenteditable="true">Delete</div>
-            <p class="meta">Danger zone</p>
+            <div id="billing-extra"></div>
           </article>
         </section>
 
-        <section data-route="/dashboard/integrations" hidden>
-          <article class="card"><h2>Connect GitHub</h2><p>Request access</p></article>
+        <section data-route="/dashboard/billing/invoices" hidden>
+          <h1>Invoices</h1>
+          <p>No invoices yet</p>
+          <p>Your invoices</p>
+          <p>November 2026</p>
         </section>
-        <section data-route="/dashboard/cloud-agents" hidden>
-          <article class="card"><h2>Cloud Agents</h2><p>Running</p></article>
+
+        <section data-route="/dashboard/voice/library" hidden>
+          <h1>Voice library</h1>
+          <p>Displaying 10</p>
+          <p>Page 1 of 3</p>
+          <p id="voice-ara">Ara</p>
+          <p>Grok Voice API</p>
+        </section>
+
+        <section data-route="/dashboard/shared-resources/apps" hidden>
+          <h1>Shared resources</h1>
+          <p>Apps you have shared.</p>
+          <p>Build and deploy Apps with Grok Build and Grok Bot. Available only on paid plans.</p>
+          <button class="primary" type="button">Upgrade to Premium</button>
+        </section>
+
+        <section data-route="/dashboard/plugins/skills" hidden>
+          <h1>Plugins</h1>
+          <p>Search skills</p>
+          <p>Show 37 more</p>
+          <p>Create Cursor Agent Skills.</p>
+        </section>
+
+        <section data-route="/dashboard/logs" hidden>
+          <h1>Logs</h1>
+          <p>Nov 30 – Dec 6, 2026</p>
+          <p>No API keys yet.</p>
+        </section>
+
+        <section data-route="/dashboard/models" hidden>
+          <h1>Models</h1>
+          <p>Grok 4.7</p>
+          <p>Code · 500K Context</p>
+          <p>Current: Tier 1</p>
+          <p>480 RPM · 4M TPM</p>
+        </section>
+
+        <section data-route="/dashboard/usage" hidden>
+          <h1>Usage</h1>
+          <p>Dec 1 – 6, 2026</p>
+          <p>No token usage in this period.</p>
+        </section>
+
+        <section data-route="/dashboard/members" hidden>
+          <h1>Members</h1>
+          <p>Upgrade to Teams</p>
+          <p>Start a team, then invite people to work with you.</p>
+        </section>
+
+        <section data-route="/dashboard/overview" hidden>
+          <h1>This page isn't available</h1>
         </section>
       </main>
     </div>
@@ -238,60 +232,65 @@
       <h1>Chat</h1>
       <p>Good morning</p>
       <button type="button">Send a message</button>
-      <p><a id="back-to-dashboard" href="/dashboard" data-path="/dashboard">Back to dashboard</a></p>
+      <p><a id="back-to-dashboard" href="/dashboard/" data-path="/dashboard/">Back to dashboard</a></p>
+    </div>
+    <div id="upgrade-modal" hidden>
+      <div class="modal" role="dialog" aria-label="Configure your plan">
+        <h2>Configure your plan</h2>
+        <p>Pay with</p>
+        <p>OR</p>
+        <p>Premium</p>
+        <p>$15.00/month for 1 month</p>
+        <p>Then $30.00/month</p>
+        <p>50% off for 1 month, then $30 monthly</p>
+        <p>Due today</p>
+        <p>$15.00</p>
+        <p id="legal">By clicking “Subscribe & Pay” below, I agree to the <a href="#terms">Subscription Terms</a>, <a href="#x">X Subscription Consumer Terms of Service</a>, <a href="#xtos">X Terms of Service</a>, <a href="#privacy">Privacy Policy</a> and <a href="#cookies">Cookie Policy</a> and that subscriptions auto-renew until you cancel. Cancel anytime, at least 24 hours prior to renewal to avoid additional charges. Prices subject to change. Manage your subscription through the platform you subscribed on.</p>
+        <button class="primary" id="subscribe" type="button">Agree, Subscribe & Pay</button>
+        <button class="ghost" id="close-upgrade" type="button">Close</button>
+      </div>
     </div>
     <script>
       const titles = {
+        "/dashboard/": "Overview",
         "/dashboard": "Overview",
-        "/dashboard/billing": "Billing & invoices",
-        "/dashboard/members": "Members",
-        "/dashboard/usage": "Usage",
-        "/dashboard/settings": "Settings",
-        "/dashboard/api-keys": "API Keys",
-        "/dashboard/integrations": "Integrations",
-        "/dashboard/cloud-agents": "Cloud Agents",
-        "/chat": "Chat",
       };
-
       function render() {
         const path = location.pathname;
         const onChat = path === "/chat";
         document.getElementById("dash-shell").hidden = onChat;
         document.getElementById("chat-shell").hidden = !onChat;
         document.querySelectorAll("[data-route]").forEach((section) => {
-          section.hidden = section.getAttribute("data-route") !== path;
+          const route = section.getAttribute("data-route");
+          section.hidden = route !== path && !(route === "/dashboard/" && path === "/dashboard");
         });
-        document.querySelectorAll("[data-path]").forEach((link) => {
-          if (link.getAttribute("data-path") === path) link.setAttribute("aria-current", "page");
-          else link.removeAttribute("aria-current");
+        document.querySelectorAll("#nav [data-path]").forEach((link) => {
+          if (link.getAttribute("data-path") === path || (path === "/dashboard" && link.getAttribute("data-path") === "/dashboard/")) {
+            link.setAttribute("aria-current", "page");
+          } else link.removeAttribute("aria-current");
         });
-        const title = document.getElementById("page-title");
-        if (!onChat && titles[path]) title.textContent = titles[path];
       }
-
       document.addEventListener("click", (event) => {
         const link = event.target.closest("[data-path]");
-        if (!link) return;
-        event.preventDefault();
-        history.pushState({}, "", link.getAttribute("data-path"));
-        render();
+        if (link) {
+          event.preventDefault();
+          history.pushState({}, "", link.getAttribute("data-path"));
+          render();
+          return;
+        }
+        if (event.target.closest("#open-upgrade, #upgrade-inline")) {
+          document.getElementById("upgrade-modal").hidden = false;
+        }
+        if (event.target.closest("#close-upgrade")) document.getElementById("upgrade-modal").hidden = true;
       });
-
-      document.getElementById("load-activity").addEventListener("click", () => {
-        const row = document.createElement("p");
-        row.id = "pending-invite";
-        row.textContent = "Pending invite";
-        document.getElementById("activity").appendChild(row);
-      });
-
       document.getElementById("reveal-note").addEventListener("click", () => {
         const note = document.createElement("p");
         note.id = "dynamic-note";
-        note.textContent = "Set auto top-up";
+        note.textContent = "No payment methods yet";
         document.getElementById("billing-extra").appendChild(note);
       });
-
       window.addEventListener("popstate", render);
+      if (location.pathname === "/") history.replaceState({}, "", "/dashboard/");
       render();
     </script>
   </body>

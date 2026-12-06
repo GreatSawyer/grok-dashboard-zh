@@ -7,7 +7,7 @@ const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "../extensi
 
 export function loadDictionary() {
   const code = fs.readFileSync(file, "utf8");
-  const context = vm.createContext({ console });
+  const context = vm.createContext({ console, URL });
   vm.runInContext(code, context, { filename: file });
   if (!context.GrokZh) throw new Error("dictionary did not initialize");
   return context.GrokZh;

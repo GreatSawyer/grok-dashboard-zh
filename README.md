@@ -85,4 +85,4 @@ npm run zip
 
 ## 词典规模
 
-当前内置整句词条 **2254** 条，另有 **45** 条带数字或日期的正则句式。修改词典后可用 `npm run count` 复核。
+当前内置整句词条 **2580** 条，另有 **76** 条带数字、日期、价格或速率的正则句式。修改词典后可用 `npm run count` 复核。真实界面字符串见 `tests/dashboard-strings-pass1.md` 和 `tests/dashboard-strings-pass2.md`，`npm test` 会检查这两份清单都已覆盖。

@@ -175,7 +175,7 @@ Default	默认
 Custom	自定义
 Advanced	高级
 General	常规
-New	新建
+New	新
 Selected	已选择
 Select all	全选
 Deselect	取消选择
@@ -252,8 +252,8 @@ Insights	洞察
 Analytics	分析
 Spending	支出
 Automations	自动化
-Cloud Agents	云端智能体
-Cloud Agent	云端智能体
+Cloud Agents	云端代理
+Cloud Agent	云端代理
 Audit log	审计日志
 Audit Log	审计日志
 Activity	动态
@@ -1117,7 +1117,7 @@ Edit monthly spend limit	编辑每月支出上限
 Monthly spend limit	每月支出上限
 Limit spend each month	限制每月支出
 Service account spend limit reached	已达到服务账号支出上限
-Run Cloud Agents	运行云端智能体
+Run Cloud Agents	运行云端代理
 Repository access	仓库访问权限
 All repositories	全部仓库
 Selected repositories	选定的仓库
@@ -1269,7 +1269,7 @@ Marketplace Access	市场访问权限
 Marketplace access	市场访问权限
 Allow Members to Publish	允许成员发布
 Allow members to publish	允许成员发布
-Sync Skills for Cloud Agents	为云端智能体同步技能
+Sync Skills for Cloud Agents	为云端代理同步技能
 Sync skills	同步技能
 Personal skills	个人技能
 Use personal skills	使用个人技能
@@ -2035,8 +2035,10 @@ Is not empty	不为空
 Apply filter	应用筛选
 Add filter	添加筛选
 Add condition	添加条件
-And	并且
-Or	或者
+And	和
+and	和
+Or	或
+or	或
 Where	条件
 Match all	匹配全部
 Match any	匹配任一
@@ -2272,7 +2274,7 @@ Removing a member also ends their sessions.	移除成员的同时会结束其会
 Synced skills stay private to the author.	同步的技能仅作者本人可见。
 Personal skills are not shared with the team.	个人技能不会共享给团队。
 Bugbot runs on pull requests in connected repositories.	Bugbot 会在已连接仓库的拉取请求上运行。
-Autofix opens a cloud agent to fix review findings.	自动修复会启动云端智能体来处理审查发现的问题。
+Autofix opens a cloud agent to fix review findings.	自动修复会启动云端代理来处理审查发现的问题。
 Usage beyond the included amount is paid from prepaid credit.	超出包含额度的用量从预付额度中扣除。
 Free seats do not include team usage.	免费席位不包含团队用量。
 Seat tier is separate from role.	席位等级与角色是分开的。
@@ -2303,6 +2305,339 @@ Send a message	发送消息
 Good morning	早上好
 Chat	聊天
 Reveal note	显示说明
+
+# Captured grok.com/dashboard strings (2026-12-06)
+Skip to content	跳到主要内容
+My settings	我的设置
+Logs	日志
+Voice library	语音库
+Batches	批处理
+Customizations	自定义
+Shared resources	共享资源
+Upgrade to Premium	升级到高级版
+Download Grok Build	下载 Grok Build
+API Console	API 控制台
+Weekly included usage	每周包含用量
+Coding agents for ambitious software.	为有野心的软件打造的编程智能体。
+AI teammates you can hand real work to.	可以把真正的工作交给它们的 AI 队友。
+Chat, images, and real-time answers.	聊天、图像和实时回答。
+Agents that work on your code in the cloud.	在云端处理你代码的代理。
+Host, review, and merge your code.	托管、审查并合并你的代码。
+Start a team	创建团队
+Start a team, then invite people to work with you.	先创建团队，再邀请别人一起工作。
+Manage your profile, appearance, notifications, and privacy.	管理你的资料、外观、通知和隐私。
+Forgot to merge an account? You still can.	忘了合并账户？现在仍然可以。
+Photo	照片
+Account created	账户创建时间
+User ID	用户 ID
+Copy ID	复制 ID
+Set or change your password.	设置或更改你的密码。
+Two-step verification	两步验证
+Ask for a code or passkey when you sign in.	登录时要求验证码或通行密钥。
+Sign in with Google	使用 Google 登录
+Sign in with Apple	使用 Apple 登录
+Pull requests	拉取请求
+PR review provider	拉取请求审查服务
+Choose Origin (cursor.com/codebase), GitHub, or Graphite for pull request links on web and desktop	为网页和桌面端的拉取请求链接选择 Origin（cursor.com/codebase）、GitHub 或 Graphite
+Slack link previews	Slack 链接预览
+Show previews of the pull request, code and artifact links you post in Slack.	在 Slack 中显示你发送的拉取请求、代码和产物链接的预览。
+Session revocation may take up to 10 minutes to complete.	撤销会话最多可能需要 10 分钟才会生效。
+Expires on	到期于
+Desktop App	桌面应用
+Voice chat	语音聊天
+Talk with your agents out loud. Grok Bot voice is set separately.	可以和智能体直接说话。Grok Bot 的语音是单独设置的。
+Agent voice	智能体语音
+Default voice for voice chats with your agents. A voice picked in a voice chat stays with that agent.	与智能体语音聊天时的默认声音。在某次语音聊天中选定的声音会一直跟着该智能体。
+Speed	语速
+How quickly spoken replies are read in this browser.	此浏览器中朗读回复的速度。
+Language used in voice chats in this browser.	此浏览器中语音聊天使用的语言。
+Auto-detect	自动检测
+Microphone	麦克风
+Microphone used in voice chats in this browser.	此浏览器中语音聊天使用的麦克风。
+System Default	系统默认
+Status Chimes	状态提示音
+Chimes	提示音
+Tones that play during a voice call.	语音通话期间播放的提示音。
+Task Sent	任务已发送
+Result Arrives	结果已返回
+Needs Decision	需要你决定
+Share Data	共享数据
+Your codebase, prompts, edits and other usage data will be stored and used for training to improve the product. This setting does not cover Grok API usage. Contact sales for Grok API privacy. Learn more about privacy	你的代码库、提示词、编辑记录和其他使用数据会被保存并用于训练，以改进产品。此设置不涵盖 Grok API 用量。如需了解 Grok API 隐私，请联系销售。进一步了解隐私
+Your codebase, prompts, edits and other usage data will be stored and used for training to improve the product. This setting does not cover Grok API usage.	你的代码库、提示词、编辑记录和其他使用数据会被保存并用于训练，以改进产品。此设置不涵盖 Grok API 用量。
+Your codebase, prompts, edits and other usage data will be stored and used for training to improve the product.	你的代码库、提示词、编辑记录和其他使用数据会被保存并用于训练，以改进产品。
+This setting does not cover Grok API usage.	此设置不涵盖 Grok API 用量。
+Contact sales for Grok API privacy.	如需了解 Grok API 隐私，请联系销售。
+for Grok API privacy.	以了解 Grok API 隐私。
+Learn more about privacy	进一步了解隐私
+Cookie settings	Cookie 设置
+Manage your cookie preferences for analytics and advertising.	管理用于分析和广告的 Cookie 偏好。
+Apps you authorized to access your Grok account.	你授权访问 Grok 账户的应用。
+Nothing connected yet	尚未关联任何应用
+Apps you sign in to with your Grok account will appear here	使用 Grok 账户登录的应用会显示在这里
+Create, rotate, and revoke your API keys.	创建、轮换和撤销你的 API 密钥。
+No personal API keys yet	还没有个人 API 密钥
+Choose a key type. The secret is shown once after the key is created.	选择密钥类型。密钥创建后，秘密只会显示一次。
+Add a payment method to create Grok API keys.	添加付款方式后才能创建 Grok API 密钥。
+Grok API usage is paid from prepaid credits.	Grok API 用量从预付额度中扣费。
+Add credits	添加额度
+Grok API requests made with your API keys.	使用你的 API 密钥发出的 Grok API 请求。
+Request logs	请求日志
+No API keys yet.	还没有 API 密钥。
+Create a Grok API key to start sending requests.	创建 Grok API 密钥后即可开始发送请求。
+The Grok API models you can use, with their prices and rate limits.	你可以使用的 Grok API 模型及其价格和速率限制。
+Cluster	集群
+Loading models	正在加载模型
+Our flagship model that was built for long-horizon agentic coding and real-world knowledge work.	面向长程智能体编程和真实知识工作的旗舰模型。
+Speech-to-speech model for real-time voice agents.	用于实时语音智能体的语音到语音模型。
+Unlock higher rate limits	解锁更高的速率限制
+See details	查看详情
+Code / Chat	代码 / 聊天
+Context	上下文
+Fast reasoning model for agentic coding and chat.	适合智能体编程和聊天的快速推理模型。
+Tool calling	工具调用
+Structured outputs	结构化输出
+Per 1M tokens	每 100 万 Token
+Cached input	缓存输入
+Browse built-in voices or clone your own: use them in Grok Voice API	浏览内置语音，或克隆你自己的声音，并在 Grok Voice API 中使用。
+Clone voice	克隆语音
+Voice cloning isn't available in your region.	你所在的地区暂不支持语音克隆。
+Male	男声
+Female	女声
+Multilingual	多语言
+Built-in	内置
+Sample	试听
+Tags	标签
+Batch API	批量 API
+Create and manage batches of requests to the SpaceXSI API. Learn more about the Batch API	创建并管理发送到 SpaceXSI API 的批量请求。进一步了解批量 API
+Create and manage batches of requests to the SpaceXSI API.	创建并管理发送到 SpaceXSI API 的批量请求。
+Learn more about the Batch API	进一步了解批量 API
+Create batch	创建批量任务
+No batches yet	还没有批量任务
+Create one with Create batch.	使用「创建批量任务」来新建一个。
+Batch name	批量任务名称
+Progress	进度
+Grok can search through and reason over your documents. Upload and organise them here. Learn more about files	Grok 可以搜索并理解你的文档。在这里上传并整理它们。进一步了解文件
+Grok can search through and reason over your documents. Upload and organise them here.	Grok 可以搜索并理解你的文档。在这里上传并整理它们。
+Learn more about files	进一步了解文件
+Collections	集合
+No files yet	还没有文件
+Upload files, then add them to a collection.	上传文件后，把它们加入一个集合。
+Extend the agent with skills, subagents, MCP servers, hooks, rules and commands. Find apps like GitHub and Slack in Integrations.	用技能、子智能体、MCP 服务器、钩子、规则和命令扩展智能体。GitHub 和 Slack 这类应用请到「集成」中查找。
+Plugins and MCPs	插件和 MCP
+No plugins or MCPs added yet	还没有添加插件或 MCP
+Plugins and MCPs appear here once they are added.	添加之后，插件和 MCP 会显示在这里。
+Search, read, create, and share files.	搜索、阅读、创建和分享文件。
+Inspect and query Datadog logs, metrics, traces, dashboards, and more from your agent.	在智能体中查看并查询 Datadog 的日志、指标、追踪、仪表盘等。
+Set up in Grok Build	在 Grok Build 中设置
+Atlassian plugin for Cursor with MCP and skills for Jira, Confluence, triage, backlogs, status reports, and more.	适用于 Cursor 的 Atlassian 插件，通过 MCP 和技能处理 Jira、Confluence、分诊、待办、状态报告等。
+Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps.	面向用户和开发者的 Slack AI 工具：通过 Slack MCP 服务器使用工作区，并用技能开发 Slack 应用。
+Looking for more? Browse the full marketplace	还想要更多？浏览完整市场
+Connect source control, chat and issue trackers. Find MCP servers in Plugins.	连接源代码管理、聊天和议题跟踪工具。MCP 服务器请到「插件」中查找。
+Source control	源代码管理
+Connect GitHub for Cloud Agents, Bugbot and enhanced codebase context	连接 GitHub，以使用云端代理、Bugbot 和更完整的代码库上下文
+Connect GitLab for Cloud Agents, Bugbot and enhanced codebase context	连接 GitLab，以使用云端代理、Bugbot 和更完整的代码库上下文
+Connect Azure DevOps for Cloud Agents, Bugbot and enhanced codebase context	连接 Azure DevOps，以使用云端代理、Bugbot 和更完整的代码库上下文
+Connect Bitbucket Cloud for Cloud Agents and Bugbot	连接 Bitbucket Cloud，以使用云端代理和 Bugbot
+Work with Cloud Agents from Slack	在 Slack 中使用云端代理
+Work with Cloud Agents from Microsoft Teams	在 Microsoft Teams 中使用云端代理
+Slack integration is only available on paid plans. Upgrade to connect Slack.	Slack 集成仅对付费方案开放。升级后即可连接 Slack。
+Microsoft Teams integration is only available on paid plans. Upgrade to connect Microsoft Teams.	Microsoft Teams 集成仅对付费方案开放。升级后即可连接 Microsoft Teams。
+Connect a Linear workspace to delegate issues to Cloud Agents	连接 Linear 工作区，把议题交给云端代理
+Use Sentry issue events in Automations	在自动化中使用 Sentry 议题事件
+Use PagerDuty incidents and services in Automations	在自动化中使用 PagerDuty 事件和服务
+Finance	财务
+Connect bank and brokerage accounts	连接银行和券商账户
+Apps you have shared.	你已分享的应用。
+Ship what you build to a live URL	把作品发布到一个可访问的网址
+Build and deploy Apps with Grok Build and Grok Bot. Available only on paid plans.	用 Grok Build 和 Grok Bot 构建并部署应用。仅对付费方案开放。
+Upgrade to Teams	升级到团队版
+Work with your team and unlock collaborative features	与团队一起工作，并解锁协作功能
+Team management	团队管理
+Invite members, manage roles, and control access	邀请成员、管理角色并控制访问权限
+Usage analytics	用量分析
+Track team usage and optimize your subscription	跟踪团队用量并优化订阅
+Centralized billing and Privacy Mode controls	集中账单和隐私模式控制
+Rules & commands	规则和命令
+Share rules and commands across your team	在团队中共享规则和命令
+Included usage with your subscription. Used before your credits.	订阅包含的用量。会先于额度被消耗。
+Get more usage with Premium	通过高级版获得更多用量
+Premium raises your usage limits across Cursor and Grok.	高级版会提高你在 Cursor 和 Grok 中的用量上限。
+Credit usage	额度用量
+Tokens per day	每日 Token
+No token usage in this period.	这段时间内没有 Token 用量。
+Usage events	用量事件
+No usage events.	没有用量事件。
+No payment methods yet	还没有付款方式
+Add a payment method to edit your billing information. The name, address and tax ID are saved on it.	添加付款方式后即可编辑账单信息。姓名、地址和税号会保存在该付款方式上。
+Configure your plan	配置你的方案
+Pay with	支付方式
+Billing information	账单信息
+Add business details	添加企业信息
+Plan price	方案价格
+Estimated tax	预估税费
+Based on your address	根据你的地址计算
+Due today	今日应付
+plus any other applicable tax	另加其他适用税费
+By clicking "Subscribe & Pay" below, I agree to the Subscription Terms, X Subscription Consumer Terms of Service, X Terms of Service, Privacy Policy, and Cookie Policy and that subscriptions auto-renew until you cancel. Cancel anytime, at least 24 hours prior to renewal to avoid additional charges. Prices subject to change. Manage your subscription through the platform you subscribed on.	点击下方的「订阅并付款」，即表示我同意《订阅条款》《X 订阅消费者服务条款》《X 服务条款》《隐私政策》和《Cookie 政策》，并同意订阅会自动续订直至取消。请至少在续订前 24 小时取消，以免产生额外费用。价格可能调整。请在你完成订阅的平台上管理订阅。
+By clicking "Subscribe & Pay" below, I agree to the	点击下方的「订阅并付款」，即表示我同意
+Subscription Terms	订阅条款
+X Subscription Consumer Terms of Service	X 订阅消费者服务条款
+X Terms of Service	X 服务条款
+Cookie Policy	Cookie 政策
+and that subscriptions auto-renew until you cancel.	并同意订阅会自动续订直至取消。
+Cancel anytime, at least 24 hours prior to renewal to avoid additional charges.	请至少在续订前 24 小时取消，以免产生额外费用。
+Prices subject to change.	价格可能调整。
+Manage your subscription through the platform you subscribed on.	请在你完成订阅的平台上管理订阅。
+Agree, Subscribe & Pay	同意，订阅并付款
+Subscribe & Pay	订阅并付款
+Code	代码
+Product	产品
+Source	来源
+Type	类型
+Price	价格
+Upload files	上传文件
+Build with Grok models in your own apps.	用 Grok 模型在你自己的应用里构建。
+Top up amount	充值金额
+used this month	本月已用
+Your invoices	你的发票
+Invoices appear here once you are billed.	产生费用后，发票会显示在这里。
+Su	日
+Mo	一
+Tu	二
+We	三
+Th	四
+Fr	五
+Sa	六
+Su Mo Tu We Th Fr Sa	日 一 二 三 四 五 六
+Create collection	创建集合
+No collections yet	还没有集合
+Create a collection so Grok can search the files in it.	创建一个集合，以便 Grok 搜索其中的文件。
+File	文件
+Uploaded	上传时间
+Tools enabled	已启用的工具
+Users enabled	已启用的用户
+Suggested	推荐
+Plugin	插件
+Custom MCP	自定义 MCP
+Search skills	搜索技能
+Built-in skills	内置技能
+Add credits to unlock more	添加额度以解锁更多
+Minimum spend	最低消费
+Tier	档位
+Voice & Audio	语音和音频
+Realtime voice	实时语音
+Text to Speech	文本转语音
+Text to speech	文本转语音
+Speech to text	语音转文本
+Streaming	流式
+Cursor documentation	Cursor 文档
+Grok documentation	Grok 文档
+Send feedback	发送反馈
+Grok API terms	Grok API 条款
+Forgot to merge an account?	忘了合并账户？
+You still can.	现在仍然可以。
+Cursor account	Cursor 账户
+Linked	已关联
+X account	X 账户
+Sign in to Grok with X.	使用 X 登录 Grok。
+Plays when a task is sent.	任务发出时播放。
+Plays when a result arrives after silence.	静默之后有结果返回时播放。
+Plays when the agent needs a decision.	智能体需要你做决定时播放。
+Plays when an error occurs.	发生错误时播放。
+Cookie preferences	Cookie 偏好
+Choose which optional cookies this browser stores. Essential cookies keep the site working and can't be turned off.	选择此浏览器要保存哪些可选 Cookie。必要 Cookie 用于维持网站运行，无法关闭。
+Strictly Necessary Cookies	严格必要的 Cookie
+Always on	始终开启
+Targeting Cookies	定向 Cookie
+Functional Cookies	功能 Cookie
+Performance Cookies	性能 Cookie
+Save password	保存密码
+Old password	旧密码
+Password strength	密码强度
+Fill out the form below to change your password to login.	填写下面的表单以更改登录密码。
+Usage type	用量类型
+Loading your credit balance…	正在加载额度余额…
+A monthly spend limit for your additional usage.	为额外用量设置的每月支出上限。
+Automatic top-ups	自动充值
+Add credits when your balance is low.	余额偏低时添加额度。
+Top up when balance is below	当余额低于此值时充值
+This page isn't available	此页面不可用
+SpaceXSI's frontier model for coding, agentic tasks, and knowledge work.	SpaceXSI 用于编程、智能体任务和知识工作的前沿模型。
+SpaceXSI's intelligent coding model for agentic software, engineering, and workflow tasks.	SpaceXSI 用于智能体软件、工程和工作流任务的智能编程模型。
+Previous-generation reasoning model.	上一代推理模型。
+High-speed reasoning with industry-leading agentic tool calling.	具备业界领先智能体工具调用能力的高速推理。
+Fast, cost-efficient responses powered by our flagship architecture.	基于旗舰架构的快速、低成本回复。
+Previous-generation speech-to-speech model.	上一代语音到语音模型。
+Arabic (Egypt)	阿拉伯语（埃及）
+Arabic (Saudi Arabia)	阿拉伯语（沙特阿拉伯）
+Arabic (United Arab Emirates)	阿拉伯语（阿联酋）
+Bengali	孟加拉语
+Catalan	加泰罗尼亚语
+Chinese (Simplified)	中文（简体）
+Danish	丹麦语
+Dutch	荷兰语
+Finnish	芬兰语
+French	法语
+German	德语
+Hindi	印地语
+Hungarian	匈牙利语
+Indonesian	印尼语
+Italian	意大利语
+Japanese	日语
+Korean	韩语
+Polish	波兰语
+Portuguese (Brazil)	葡萄牙语（巴西）
+Portuguese (Portugal)	葡萄牙语（葡萄牙）
+Russian	俄语
+Spanish (Mexico)	西班牙语（墨西哥）
+Spanish (Spain)	西班牙语（西班牙）
+Swedish	瑞典语
+Thai	泰语
+Turkish	土耳其语
+Vietnamese	越南语
+Audit an existing Agent SDK agent without changing it: version and upgrade path, hosted state and secrets, retries and duplicate side effects, the deterministic-path budget, channels, evals, and latency.	在不改动现有 Agent SDK 智能体的前提下审查它：版本与升级路径、托管状态与密钥、重试与重复副作用、确定性路径预算、渠道、评估和延迟。
+Guardrails for running the BDK CLI from an agent: --json output, exit codes, --fields and --limit, --dry-run before every change, --yes only after the person approves, secrets off argv, and command output as untrusted data.	从智能体运行 BDK CLI 时的约束：--json 输出、退出码、--fields 和 --limit、每次更改前先 --dry-run、只有本人同意后才加 --yes、密钥不要放进 argv，并把命令输出当作不可信数据。
+Create, build, or scaffold a new agent or bot, including first-time requests like "create my first agent" and projects using Agent SDK, \`agent-sdk\`, \`@grok/agent-sdk\`, or BDK.	创建、构建或搭建新的智能体或机器人，包括「create my first agent」这类初次请求，以及使用 Agent SDK、\`agent-sdk\`、\`@grok/agent-sdk\` 或 BDK 的项目。
+Diagnose a misbehaving local Agent SDK agent: blank playground, missing sessions, failed reads, webhook 401s, 403/409.	诊断行为异常的本地 Agent SDK 智能体：空白的 playground、缺失的会话、读取失败、webhook 401，以及 403/409。
+Deploy or redeploy an Agent SDK project to Cursor-managed hosting using the cursor-agent-sdk MCP tools in Cloud Agents, or the CLI with an attached service account in CI.	使用云端代理里的 cursor-agent-sdk MCP 工具，或在 CI 中通过已关联服务账号的 CLI，把 Agent SDK 项目部署或重新部署到 Cursor 托管环境。
+Author and run defineEval cases.	编写并运行 defineEval 用例。
+Orient on Agent SDK layout, local runtime, sessions, and invariants (Node not Bun, root evals/, typecheck after tsx, memory in host.kv).	了解 Agent SDK 的布局、本地运行时、会话和不变量（用 Node 而不是 Bun、根目录 evals/、tsx 之后做类型检查、记忆放在 host.kv）。
+Build and test GitHub-driven Agent SDK agents: githubChannel hooks (auth turn vs host task), cursorAccount / --cursor-events, and local test tiers (fixtures, replay, forward).	构建并测试由 GitHub 驱动的 Agent SDK 智能体：githubChannel 钩子（认证回合与 host 任务）、cursorAccount / --cursor-events，以及本地测试层级（fixtures、replay、forward）。
+Improve one existing Agent SDK agent: pin fixtures, measure, change one lever, remeasure, lock the win with an eval.	改进一个现有的 Agent SDK 智能体：固定 fixtures、测量、只改一个因素、再次测量，并用一次评估锁定改进。
+Authorize host MCP OAuth for defineConnection({ url, oauth: true }): npx --yes "@grok/agent-sdk@0.7.7" mcp oauth, local tokens, advertiseTools, egress, and the hosted cursorAccount path.	为 defineConnection({ url, oauth: true }) 授权主机 MCP OAuth：npx --yes "@grok/agent-sdk@0.7.7" mcp oauth、本地令牌、advertiseTools、出口流量，以及托管的 cursorAccount 路径。
+Migrate an Agent SDK project from hosted architecture v1 to v2: upgrade the package, remove v1-only code, and redeploy.	把 Agent SDK 项目从托管架构 v1 迁移到 v2：升级软件包、删除仅适用于 v1 的代码，然后重新部署。
+Wire OpenTelemetry export with OTEL_* environment variables.	用 OTEL_* 环境变量接入 OpenTelemetry 导出。
+Wire Slack to an Agent SDK agent.	把 Slack 接到 Agent SDK 智能体。
+Wire Microsoft Teams to an Agent SDK agent with an Azure Bot the user owns.	用你自己的 Azure Bot 把 Microsoft Teams 接到 Agent SDK 智能体。
+Give an app published with publish-app its own Postgres database.	给通过 publish-app 发布的应用一个独立的 Postgres 数据库。
+Know who is viewing an app published with publish-app as private or team.	知道谁正在查看以私人或团队方式通过 publish-app 发布的应用。
+Keep a PR merge-ready by triaging comments, resolving clear conflicts, and fixing CI in a loop.	通过整理评论、解决明确冲突并反复修复 CI，让拉取请求保持可以合并。
+A Cursor Canvas is a live React app that the user can open beside the chat.	Cursor Canvas 是可以在聊天旁边打开的实时 React 应用。
+Create Cursor hooks.	创建 Cursor 钩子。
+Create Cursor rules for persistent AI guidance.	创建用于持续 AI 指导的 Cursor 规则。
+Create Cursor Agent Skills.	创建 Cursor Agent Skills。
+Create custom subagents for specialized AI tasks.	为专门的 AI 任务创建自定义子智能体。
+Link this repository to a Vercel project and deploy it using the Vercel MCP tools.	把这个仓库关联到 Vercel 项目，并用 Vercel MCP 工具部署。
+Explain, inspect, configure, and troubleshoot Cloud Agent development environments.	说明、检查、配置并排查云端代理的开发环境。
+Set a goal that Grok Build will pursue to completion.	设定一个由 Grok Build 持续做到完成的目标。
+Run a prompt or skill in this session on a recurring or variable interval (e.g. /loop 5m /foo).	在本次会话中按固定或可变间隔运行提示词或技能（例如 /loop 5m /foo）。
+Verify that a Cloud Agent environment works with prebuilt environment builds and recommend any required changes.	确认云端代理环境能否配合预构建的环境使用，并建议必要的修改。
+Convert 'Applied intelligently' Cursor rules (.cursor/rules/*.mdc) and slash commands (.cursor/commands/*.md) to Agent Skills format (.cursor/skills/).	把「Applied intelligently」的 Cursor 规则（.cursor/rules/*.mdc）和斜杠命令（.cursor/commands/*.md）转换成 Agent Skills 格式（.cursor/skills/）。
+Create a Cursor-hosted repo for the current project and push it.	为当前项目创建 Cursor 托管的仓库并推送。
+Install, sign in, update, or repair the origin CLI for repos hosted on Cursor (origin.cursor.com).	为托管在 Cursor 上的仓库（origin.cursor.com）安装、登录、更新或修复 origin CLI。
+Rename the current chat to match its focus.	按当前聊天的主题重命名。
+Review code changes with the Bugbot or Security Review subagent.	用 Bugbot 或 Security Review 子智能体审查代码更改。
+Review code changes with Bugbot subagent.	用 Bugbot 子智能体审查代码更改。
+Review code changes with Security Review subagent.	用 Security Review 子智能体审查代码更改。
+Guide users building apps, scripts, CI pipelines, or automations on top of the Cursor SDK - TypeScript (\`@cursor/sdk\`) or Python (\`cursor-sdk\` / \`cursor_sdk\`).	指导用户基于 Cursor SDK 构建应用、脚本、CI 流水线或自动化，可以使用 TypeScript（\`@cursor/sdk\`）或 Python（\`cursor-sdk\` / \`cursor_sdk\`）。
+Save, back up, or share the current project on Cursor — creates a repo (a saved, versioned copy that isn't public) even for users who have never used git, handling all setup automatically.	在 Cursor 上保存、备份或分享当前项目。即使从未用过 git，也会创建一个仓库（一份已保存、带版本、不公开的副本），并自动完成全部设置。
+Runs the rest of a /shell request as a literal shell command.	把 /shell 请求剩下的部分当作字面 shell 命令运行。
+Split current work into small reviewable PRs.	把当前工作拆成便于审查的小拉取请求。
+Configure a custom status line in the CLI.	在 CLI 里配置自定义状态栏。
+Wait for external events (GitHub or Origin CI/PR, Slack messages, Linear issues) by subscribing with the cursor-subscriptions MCP tools instead of polling.	用 cursor-subscriptions MCP 工具订阅并等待外部事件（GitHub 或 Origin 的 CI/拉取请求、Slack 消息、Linear 议题），而不是轮询。
+View and modify Cursor CLI configuration settings in ~/.cursor/cli-config.json.	查看并修改 ~/.cursor/cli-config.json 里的 Cursor CLI 配置。
+Modify Cursor/VSCode user settings in settings.json.	修改 settings.json 里的 Cursor/VSCode 用户设置。
+Create walkthrough artifacts (screenshots and screen recordings) that prove code changes work.	创建能证明代码更改有效的走查材料（截图和屏幕录制）。
 `;
 
   function parsePairs(raw) {
@@ -2393,6 +2728,38 @@ Reveal note	显示说明
       "american express",
       "app store",
       "play store",
+      "grok bot",
+      "grok origin",
+      "grok api",
+      "grok voice api",
+      "grok 4.7",
+      "grok voice 3.0",
+      "grok code fast",
+      "grok 4 fast",
+      "pagerduty",
+      "datadog",
+      "atlassian",
+      "graphite",
+      "jira",
+      "confluence",
+      "google drive",
+      "microsoft teams",
+      "azure devops",
+      "bitbucket cloud",
+      "bitbucket",
+      "spacexsi",
+      "cursor",
+      "altair",
+      "ara",
+      "atlas",
+      "aurora",
+      "carina",
+      "castor",
+      "celeste",
+      "cosmo",
+      "eve",
+      "helios",
+      "rest",
     ].map((item) => item.toLowerCase())
   );
 
@@ -2421,7 +2788,271 @@ Reveal note	显示说明
     return map[base] || word;
   }
 
+  const MONTHS = {
+    january: 1,
+    jan: 1,
+    february: 2,
+    feb: 2,
+    march: 3,
+    mar: 3,
+    april: 4,
+    apr: 4,
+    may: 5,
+    june: 6,
+    jun: 6,
+    july: 7,
+    jul: 7,
+    august: 8,
+    aug: 8,
+    september: 9,
+    sep: 9,
+    sept: 9,
+    october: 10,
+    oct: 10,
+    november: 11,
+    nov: 11,
+    december: 12,
+    dec: 12,
+  };
+
+  function zhMonthDay(text) {
+    const match = String(text)
+      .trim()
+      .match(/^([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?$/);
+    if (!match) return String(text).trim();
+    const month = MONTHS[match[1].toLowerCase()];
+    if (!month) return String(text).trim();
+    if (match[3]) return `${match[3]}年${month}月${match[2]}日`;
+    return `${month}月${match[2]}日`;
+  }
+
+  function zhTokenCount(num, suffix) {
+    const value = Number(num) * { K: 1e3, M: 1e6, B: 1e9 }[(suffix || "").toUpperCase()];
+    if (!Number.isFinite(value)) return `${num}${suffix || ""}`;
+    if (value >= 1e8) {
+      const yi = value / 1e8;
+      return `${String(Math.round(yi * 10) / 10).replace(/\.0$/, "")} 亿`;
+    }
+    if (value >= 1e4) {
+      const wan = value / 1e4;
+      return `${String(Math.round(wan * 10) / 10).replace(/\.0$/, "")} 万`;
+    }
+    return String(value);
+  }
+
   const PATTERNS = [
+    {
+      re: /^Resets\s+([A-Za-z]+\s+\d{1,2})\s*[·•]\s*Set monthly limit$/i,
+      fn(match) {
+        return `将于 ${zhMonthDay(match[1])} 重置 · 设置每月上限`;
+      },
+    },
+    {
+      re: /^Resets\s+([A-Za-z]+\s+\d{1,2})$/i,
+      fn(match) {
+        return `将于 ${zhMonthDay(match[1])} 重置`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?)\s+used this month$/i,
+      fn(match) {
+        return `本月已用 $${match[1]}`;
+      },
+    },
+    {
+      re: /^([A-Za-z]+)\s+(\d{1,2})\s*[–—-]\s*(\d{1,2}),\s*(\d{4})$/,
+      fn(match) {
+        const month = MONTHS[match[1].toLowerCase()];
+        if (!month) return null;
+        return `${match[4]}年${month}月${match[2]}日至${match[3]}日`;
+      },
+    },
+    {
+      re: /^([A-Za-z]+\s+\d{1,2})\s*[–—-]\s*([A-Za-z]+\s+\d{1,2},\s*\d{4})$/,
+      fn(match) {
+        return `${zhMonthDay(match[1])}至${zhMonthDay(match[2])}`;
+      },
+    },
+    {
+      re: /^Displaying\s+(\d+)$/i,
+      fn(match) {
+        return `显示 ${match[1]} 条`;
+      },
+    },
+    {
+      re: /^(\d+)\s+of\s+(\d+)\s+on$/i,
+      fn(match) {
+        return `${match[1]} / ${match[2]} 已开启`;
+      },
+    },
+    {
+      re: /^Current:\s*Tier\s+(\d+)$/i,
+      fn(match) {
+        return `当前：第 ${match[1]} 档`;
+      },
+    },
+    {
+      re: /^(.+?(?:\s*[·•]\s*.+)+)$/,
+      fn(match) {
+        const parts = match[1].split(/\s*[·•]\s*/);
+        const translated = parts.map((part) => {
+          let item = part.match(/^([\d,]+)\s*RPM$/i);
+          if (item) return `${item[1]} 次/分钟`;
+          item = part.match(/^([\d,]+)\s*RPS$/i);
+          if (item) return `${item[1]} 次/秒`;
+          item = part.match(/^(\d+(?:\.\d+)?)([KMB])\s*TPM$/i);
+          if (item) return `${zhTokenCount(item[1], item[2])} Token/分钟`;
+          item = part.match(/^([\d,]+)\s*TPM$/i);
+          if (item) return `${item[1]} Token/分钟`;
+          item = part.match(/^([\d,]+)\s*CST$/i);
+          if (item) return `${item[1]} CST`;
+          return null;
+        });
+        if (translated.some((part) => !part)) return null;
+        return translated.join(" · ");
+      },
+    },
+    {
+      re: /^([\d,]+)\s*CST$/i,
+      fn(match) {
+        return `${match[1]} CST`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?)\s*\/\s*minute\s*\(\$(\d[\d,]*(?:\.\d+)?)\s*\/\s*hour\)$/i,
+      fn(match) {
+        return `$${match[1]} / 分钟（$${match[2]} / 小时）`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)([KMB])\s+characters$/i,
+      fn(match) {
+        return `$${match[1]} / ${zhTokenCount(match[2], match[3])}字符`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?)\s*\/\s*hr$/i,
+      fn(match) {
+        return `$${match[1]} / 小时`;
+      },
+    },
+    {
+      re: /^(.+?)\s*\((Non-Reasoning|Reasoning)\)$/i,
+      fn(match) {
+        const kind = match[2].toLowerCase() === "reasoning" ? "推理" : "非推理";
+        return `${match[1]}（${kind}）`;
+      },
+    },
+    {
+      re: /^\((Non-Reasoning|Reasoning)\)$/i,
+      fn(match) {
+        return match[1].toLowerCase() === "reasoning" ? "（推理）" : "（非推理）";
+      },
+    },
+    {
+      re: /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/,
+      fn(match) {
+        const rendered = zhMonthDay(`${match[1]} ${match[2]}, ${match[3]}`);
+        return rendered.includes("月") ? rendered : null;
+      },
+    },
+    {
+      re: /^([A-Za-z]+)\s+(\d{4})$/,
+      fn(match) {
+        const month = MONTHS[match[1].toLowerCase()];
+        if (!month) return null;
+        return `${match[2]}年${month}月`;
+      },
+    },
+    {
+      re: /^Show\s+(\d+)\s+more$/i,
+      fn(match) {
+        return `再显示 ${match[1]} 项`;
+      },
+    },
+    {
+      re: /^Tier\s+(\d+)$/i,
+      fn(match) {
+        return `第 ${match[1]} 档`;
+      },
+    },
+    {
+      re: /^(.+?)\s*\/\s*(Cursor|Grok)$/,
+      fn(match, token) {
+        let left = token(match[1]);
+        const on = match[1].match(/^([A-Za-z][\w.]*)\s+on\s+([A-Z][\w .]+)$/);
+        if (!left && on) left = `${on[2]} 上的 ${on[1]}`;
+        return `${left || match[1]} / ${match[2]}`;
+      },
+    },
+    {
+      re: /^[a-z]{2}-(?:[a-z]+-)+\d+$/,
+      fn(match) {
+        return match[0];
+      },
+    },
+    {
+      re: /^(\d+)%$/,
+      fn(match) {
+        return `${match[1]}%`;
+      },
+    },
+    {
+      re: /^(.+?)\s*[·•]\s*(\d+(?:\.\d+)?)([KMB])\s*Context$/i,
+      fn(match, token) {
+        const label = token(match[1]) || match[1];
+        return `${label} · ${zhTokenCount(match[2], match[3])}上下文`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?)\/month for (\d+) months?$/i,
+      fn(match) {
+        return `前 ${match[2]} 个月每月 $${match[1]}`;
+      },
+    },
+    {
+      re: /^Then\s+\$(\d[\d,]*(?:\.\d+)?)\s*\/\s*month$/i,
+      fn(match) {
+        return `之后每月 $${match[1]}`;
+      },
+    },
+    {
+      re: /^(\d+)% off for (\d+) months?, then \$(\d[\d,]*(?:\.\d+)?) monthly$/i,
+      fn(match) {
+        return `前 ${match[2]} 个月优惠 ${match[1]}%，之后每月 $${match[3]}`;
+      },
+    },
+    {
+      re: /^([A-Z0-9]{1,4})\s*\/\s*Grok Bot\s*\/\s*(.+)$/,
+      fn(match, token) {
+        const plan = token(match[2]) || match[2];
+        return `${match[1]} / Grok Bot / ${plan}`;
+      },
+    },
+    {
+      re: /^([A-Za-z][\w.]*)\s+on\s+([A-Z][\w .]+)$/,
+      fn(match) {
+        return `${match[2]} 上的 ${match[1]}`;
+      },
+    },
+    {
+      re: /^(\d+(?:\.\d+)?)x$/i,
+      fn(match) {
+        return `${match[1]} 倍`;
+      },
+    },
+    {
+      re: /^\$(\d[\d,]*(?:\.\d+)?)$/,
+      fn(match) {
+        return `$${match[1]}`;
+      },
+    },
+    {
+      re: /^(\d+(?:\.\d+)?)([KMB])$/,
+      fn(match) {
+        return `${zhTokenCount(match[1], match[2])}`;
+      },
+    },
     {
       re: /^(Updated|Created|Edited|Added|Invited|Removed)\s+(\d+)\s+(seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago$/i,
       fn(match) {
@@ -2689,9 +3320,11 @@ Reveal note	显示说明
       },
     },
     {
-      re: /^(?:Welcome|Hello|Hi),\s*(.+)$/i,
+      re: /^(Welcome|Hello|Hi),\s+(.+?)\.?$/i,
       fn(match) {
-        return `你好，${match[1]}`;
+        const name = match[2].replace(/\.$/, "");
+        if (match[1].toLowerCase() === "welcome") return `欢迎，${name}。`;
+        return `你好，${name}`;
       },
     },
     {
@@ -2802,6 +3435,17 @@ Reveal note	显示说明
     return PRESERVE.has(key);
   }
 
+  function isDashboardUrl(href) {
+    try {
+      const url = new URL(href);
+      const host = url.hostname.replace(/^www\./, "");
+      if (host !== "grok.com") return false;
+      return url.pathname === "/dashboard" || url.pathname.startsWith("/dashboard/");
+    } catch (err) {
+      return false;
+    }
+  }
+
   function isSensitive(raw) {
     const text = normalize(raw);
     if (!text) return false;
@@ -2836,6 +3480,7 @@ Reveal note	显示说明
     shouldLeave,
     isSensitive,
     isCandidate,
+    isDashboardUrl,
     entryCount: builtin.exact.size,
     patternCount: PATTERNS.length,
     pairs: PAIRS,

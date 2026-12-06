@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { uncoveredStrings } from "./coverage.js";
 import { loadDictionary } from "./load-dictionary.js";
 
 const dict = loadDictionary();
@@ -50,5 +54,27 @@ assert.equal(custom("Overview"), "总览自定义");
 assert.equal(custom("overview"), "总览自定义");
 assert.equal(custom("Save"), "存档");
 assert.equal(custom("Billing"), "账单");
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+for (const file of ["dashboard-strings-pass1.md", "dashboard-strings-pass2.md"]) {
+  const missing = uncoveredStrings(fs.readFileSync(path.join(here, file), "utf8"), dict);
+  assert.deepEqual(missing, [], `${file} still has ${missing.length} untranslated strings`);
+}
+
+for (const url of [
+  "https://grok.com/dashboard",
+  "https://grok.com/dashboard/",
+  "https://grok.com/dashboard?mwbv=true",
+  "https://www.grok.com/dashboard/my-settings",
+  "https://grok.com/dashboard/voice/library",
+  "https://grok.com/dashboard/shared-resources/apps",
+  "https://grok.com/dashboard/billing/invoices",
+  "https://grok.com/dashboard/plugins/skills",
+  "https://grok.com/dashboard/storage?view=collections",
+  "https://grok.com/dashboard/overview",
+]) {
+  assert.equal(dict.isDashboardUrl(url), true, url);
+}
+assert.equal(dict.isDashboardUrl("https://grok.com/chat"), false);
 
 console.log(`dictionary ok: ${dict.entryCount} entries, ${dict.patternCount} patterns`);

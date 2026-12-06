@@ -60,14 +60,7 @@
   }
 
   function isDashboard(href) {
-    try {
-      const url = new URL(href || currentHref());
-      const host = url.hostname.replace(/^www\./, "");
-      if (host !== "grok.com") return false;
-      return url.pathname === "/dashboard" || url.pathname.startsWith("/dashboard/");
-    } catch (err) {
-      return false;
-    }
+    return GrokZh.isDashboardUrl(href || currentHref());
   }
 
   function dashboardActive() {

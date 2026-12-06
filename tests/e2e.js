@@ -74,58 +74,79 @@ async function main() {
       pageErrors.push(text);
     });
 
-    await page.goto("https://grok.com/dashboard", { waitUntil: "load" });
+    await page.goto("https://grok.com/dashboard/", { waitUntil: "load" });
     await page.waitForSelector("html[data-grok-zh-ready='1']");
-    await page.waitForFunction(() => document.body.innerText.includes("Overview"));
+    await page.waitForFunction(() => document.body.innerText.includes("Welcome, Grok."));
     assert.ok(!(await page.locator("body").innerText()).includes("概览"), "translation ran while disabled");
-    await page.screenshot({ path: path.join(shots, "fixture-before.png") });
+    await page.screenshot({ path: path.join(shots, "screenshot_overview_before.png") });
 
     await worker.evaluate(() => chrome.storage.local.set({ enabled: true }));
-    await page.waitForFunction(() => document.body.innerText.includes("概览") && document.body.innerText.includes("账单与发票"));
-    await page.waitForFunction(() => document.body.innerText.includes("将于 March 12, 2026 续订"));
-    await page.waitForFunction(() => document.body.innerText.includes("$30 / 月"));
-    await page.waitForFunction(() => document.body.innerText.includes("3 天前"));
-    await page.waitForFunction(() => document.body.innerText.includes("12 名成员"));
-    await page.waitForFunction(() => document.body.innerText.includes("已使用 80%"));
-    assert.equal(await page.locator("#search").getAttribute("placeholder"), "搜索成员");
-    assert.equal(await page.locator("#closer").getAttribute("aria-label"), "关闭");
-    assert.equal(await page.locator("#closer").getAttribute("title"), "关闭");
-    await page.screenshot({ path: path.join(shots, "fixture-after.png") });
+    await page.waitForFunction(() => document.body.innerText.includes("欢迎，Grok。"));
+    await page.waitForFunction(() => document.body.innerText.includes("每周包含用量"));
+    await page.waitForFunction(() => document.body.innerText.includes("将于 12月13日 重置"));
+    await page.waitForFunction(() => document.body.innerText.includes("本月已用 $0.00"));
+    await page.waitForFunction(() => document.body.innerText.includes("云端代理"));
+    assert.equal(await page.locator("#open-upgrade").getAttribute("title"), "升级到高级版");
+    assert.equal((await page.locator("#upgrade-modal h2").textContent()).trim(), "配置你的方案");
+    assert.equal((await page.locator("#legal a").first().textContent()).trim(), "订阅条款");
+    assert.match(await page.locator("#upgrade-modal").textContent(), /前 1 个月每月 \$15\.00/);
+    await page.screenshot({ path: path.join(shots, "screenshot_overview_after.png") });
 
-    await page.click("[data-path='/dashboard/billing']");
-    await page.waitForFunction(() => document.body.innerText.includes("付款详情"));
-    await page.click("#reveal-note");
-    await page.waitForFunction(() => document.body.innerText.includes("设置自动充值"));
+    await page.click("[data-path='/dashboard/my-settings']");
+    await page.waitForFunction(() => document.body.innerText.includes("我的设置"));
+    assert.equal((await page.locator("#privacy a").last().textContent()).trim(), "进一步了解隐私");
+    assert.equal((await page.locator("#chimes").textContent()).trim(), "4 / 4 已开启");
+    assert.match(await page.locator("body").innerText(), /Linux 上的 Chrome/);
+    await page.screenshot({ path: path.join(shots, "screenshot_settings_after.png") });
 
-    await page.click("[data-path='/dashboard/settings']");
-    await page.waitForFunction(() => document.getElementById("unknown") && document.getElementById("unknown").textContent.includes("Zebrafish"));
+    await worker.evaluate(() => chrome.storage.local.set({ enabled: false }));
+    await page.waitForFunction(() => document.body.innerText.includes("My settings") && !document.body.innerText.includes("我的设置"));
+    await page.screenshot({ path: path.join(shots, "screenshot_settings_before.png") });
+    await worker.evaluate(() => chrome.storage.local.set({ enabled: true }));
+    await page.waitForFunction(() => document.body.innerText.includes("我的设置"));
+
     assert.equal(await page.locator("#secret").inputValue(), "crsr_abcdefghijklmnopqrstuvwxyz012345");
     assert.equal((await page.locator("#key-value").textContent()).trim(), "crsr_abcdefghijklmnopqrstuvwxyz012345");
     assert.match(await page.locator("code").textContent(), /const label = "Save"/);
     assert.equal((await page.locator("#editable").textContent()).trim(), "Delete");
     assert.equal((await page.locator("#unknown").textContent()).trim(), "Zebrafish quota widget");
 
-    await page.click("#load-activity").catch(() => {});
-    await page.click("[data-path='/dashboard']");
-    await page.click("#load-activity");
-    await page.waitForFunction(() => document.body.innerText.includes("待处理邀请"));
+    await page.click("[data-path='/dashboard/api-keys']");
+    await page.waitForFunction(() => document.body.innerText.includes("还没有个人 API 密钥"));
+
+    await page.click("[data-path='/dashboard/billing']");
+    await page.waitForFunction(() => document.body.innerText.includes("付款详情"));
+    await page.click("#reveal-note");
+    await page.waitForFunction(() => document.body.innerText.includes("还没有付款方式"));
+
+    await page.click("[data-path='/dashboard/voice/library']");
+    await page.waitForFunction(() => document.body.innerText.includes("第 1 页，共 3 页"));
+    assert.equal((await page.locator("#voice-ara").textContent()).trim(), "Ara");
+
+    await page.click("[data-path='/dashboard/shared-resources/apps']");
+    await page.waitForFunction(() => document.body.innerText.includes("你已分享的应用。"));
+
+    await page.evaluate(() => {
+      history.pushState({}, "", "/dashboard/overview");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    await page.waitForFunction(() => document.body.innerText.includes("此页面不可用"));
 
     await page.click("[data-path='/chat']");
     await page.waitForFunction(() => document.getElementById("chat-shell").hidden === false);
     assert.equal((await page.locator("#chat-shell button").textContent()).trim(), "Send a message");
-    assert.equal((await page.locator("#nav [data-path='/dashboard']").textContent()).trim(), "Overview");
-    assert.equal(await page.locator("#search").getAttribute("placeholder"), "Search members");
+    assert.equal((await page.locator("#nav [data-path='/dashboard/']").textContent()).trim(), "Overview");
+    assert.equal(await page.locator("#open-upgrade").getAttribute("title"), "Upgrade to Premium");
 
     await page.click("#back-to-dashboard");
-    await page.waitForFunction(() => document.body.innerText.includes("概览"));
-    assert.equal(await page.locator("#search").getAttribute("placeholder"), "搜索成员");
+    await page.waitForFunction(() => document.body.innerText.includes("欢迎，Grok。"));
+    assert.equal(await page.locator("#open-upgrade").getAttribute("title"), "升级到高级版");
 
     await worker.evaluate(() => chrome.storage.local.set({ enabled: false }));
     await page.waitForFunction(
-      () => document.body.innerText.includes("Overview") && !document.body.innerText.includes("概览")
+      () => document.body.innerText.includes("Welcome, Grok.") && !document.body.innerText.includes("欢迎，Grok。")
     );
-    assert.equal(await page.locator("#search").getAttribute("placeholder"), "Search members");
-    assert.equal(await page.locator("#closer").getAttribute("aria-label"), "Close");
+    assert.equal(await page.locator("#open-upgrade").getAttribute("title"), "Upgrade to Premium");
 
     await worker.evaluate(() => chrome.storage.local.set({ enabled: true }));
     await page.waitForFunction(() => document.body.innerText.includes("概览"));
@@ -143,7 +164,7 @@ async function main() {
     await options.screenshot({ path: path.join(shots, "options.png") });
 
     await page.waitForFunction(() => document.body.innerText.includes("总览自定义"));
-    assert.equal((await page.locator("#nav [data-path='/dashboard']").textContent()).trim(), "总览自定义");
+    assert.equal((await page.locator("#nav [data-path='/dashboard/']").textContent()).trim(), "总览自定义");
 
     await worker.evaluate(() => chrome.storage.local.set({ collectUntranslated: true }));
     let collected = { untranslated: {} };
